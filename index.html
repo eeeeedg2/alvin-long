@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alvin (.alv v5.6.1 Cinema 2D+3D) — SVG Path 2D, Squash &amp; Motion-Blur Raytraced 3D Studio</title>
+  <title>Alvin (.alv v5.7 Prototype) — Spring Physics, Splines, 2D Rim Lighting &amp; 3D Foam/Grading</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -50,7 +50,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-none">Alvin Lang Studio</h1>
-            <span class="px-1.5 py-0.5 rounded bg-gradient-to-r from-emerald-400/35 via-pink-400/35 to-cyan-400/35 border border-emerald-300/65 font-mono-code text-[10px] font-bold text-emerald-100">.alv v5.6.1 CINEMA</span>
+            <span class="px-1.5 py-0.5 rounded bg-gradient-to-r from-emerald-400/35 via-pink-400/35 to-cyan-400/35 border border-emerald-300/65 font-mono-code text-[10px] font-bold text-emerald-100">.alv v5.7 PROTOTYPE</span>
           </div>
           <p class="text-[11px] text-slate-400 mt-0.5 hidden sm:block">2D SVG Paths &amp; Squash-Stretch &bull; Water Shimmer &bull; 3D Temporal Motion Blur &bull; AO Weathering &bull; Live GPU Raytracer</p>
         </div>
@@ -60,6 +60,11 @@
       <div class="flex items-center gap-1.5 flex-wrap">
         <span class="text-[11px] text-slate-400 hidden md:inline mr-1">Program:</span>
         <select id="exampleSelect" class="bg-[#131926] border border-white/12 rounded-lg px-2.5 py-1.5 text-xs font-mono-code text-cyan-200 outline-none focus:border-cyan-400">
+          <option value="v57_hoops_1v1_3d">v57_hoops_1v1_3d.alv (v5.7 PLAYABLE 3D 1v1 Streetball — Capsules, Prefabs, Headbands &amp; on tick!)</option>
+          <option value="v57_procedural_city_code">v57_procedural_city_code.alv (v5.7 PRO CODING — Parameterized fn Prefabs, Arrays, Indexing &amp; on tick!)</option>
+          <option value="v57_sailing_voyage_3d">v57_sailing_voyage_3d.alv (v5.7 PRO 3D Ocean Voyage — Raytraced Ship, Wake Foam, Spline Birds &amp; Cinema Grade!)</option>
+          <option value="v57_anime_fox_2d">v57_anime_fox_2d.alv (v5.7 PRO 2D Anime Fox — Rim Light, Spring Tail, Smear &amp; Spline Fireflies!)</option>
+          <option value="v57_cinema_manta_3d">v57_cinema_manta_3d.alv (v5.7 PRO 3D Raytraced Reef — Water Foam, Spline Manta &amp; Cinema Grade!)</option>
           <option value="frog_pro_v56">frog_pro_v56.alv (v5.6 PRO 2D SVG Paths + Squash-Stretch Frog!)</option>
           <option value="dog_bone_pro2d_v55">dog_bone_pro2d_v55.alv (v5.5 PRO 2D Vector Puppet Dog Chewing Bone!)</option>
           <option value="raytrace_galleon_v54">raytrace_galleon_v54.alv (v5.4 SCULPTED GPU Raytraced Galleon + CSG + 3D Bump!)</option>
@@ -121,6 +126,16 @@
           <i data-lucide="download" class="w-3.5 h-3.5 text-sky-400"></i>
           <span class="hidden lg:inline">.alv</span>
         </button>
+        <button id="btnShareLink" type="button" title="Copy Shareable Alvin Script URL"
+          class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-cyan-200 transition">
+          <i data-lucide="share-2" class="w-3.5 h-3.5 text-cyan-300"></i>
+          <span id="lblShareLink" class="hidden lg:inline">Share</span>
+        </button>
+        <button id="btnDevMode" type="button" title="Show/Hide Compiler AST, Tokens &amp; VM Console"
+          class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">
+          <i data-lucide="terminal" class="w-3.5 h-3.5 text-slate-400"></i>
+          <span id="lblDevMode" class="hidden lg:inline">Dev: OFF</span>
+        </button>
         <a id="btnFeedback" href="https://docs.google.com/forms/d/e/1FAIpQLSfFoJwuEbCG0kevQIBTLMLgLdSVMC6TPNlwY4D02AbI2skYHw/viewform" target="_blank" rel="noopener noreferrer" title="Share Feedback on Alvin"
           class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 transition">
           <i data-lucide="message-square" class="w-3.5 h-3.5 text-amber-300"></i>
@@ -142,15 +157,15 @@
             <button id="tabEditor" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 transition">
               Editor (.alv)
             </button>
-            <button id="tabAst" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-400 hover:text-white transition">
+            <button id="tabAst" type="button" class="hidden px-2.5 py-1 rounded-md text-xs font-medium text-slate-400 hover:text-white transition">
               Compiler AST
             </button>
             <button id="tabDocs" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-400 hover:text-white transition">
-              Alvin v5.6.1 Syntax
+              Alvin v5.7 Syntax
             </button>
           </div>
           <div class="flex items-center gap-2">
-            <span id="codeRatioBadge" title="Estimated code compression vs equivalent Java/Python 3D engine code" class="hidden sm:inline px-2 py-0.5 rounded bg-indigo-500/15 border border-indigo-400/30 font-mono-code text-[10px] text-indigo-200">~10x vs Java/Py</span>
+            <span id="codeRatioBadge" title="Estimated code compression vs equivalent Java/Python 3D engine code" class="hidden px-2 py-0.5 rounded bg-indigo-500/15 border border-indigo-400/30 font-mono-code text-[10px] text-indigo-200">~10x vs Java/Py</span>
             <span id="compileStatus" class="font-mono-code text-[11px] text-emerald-400">Ready</span>
           </div>
         </div>
@@ -212,10 +227,10 @@
         </div>
       </div>
 
-      <!-- Compiler & Runtime Console -->
-      <div class="panel-glass rounded-xl px-3 py-2 h-28 flex flex-col">
+      <!-- Compiler & Runtime Console (hidden by default unless Dev Mode is ON or a syntax error occurs) -->
+      <div id="consolePanel" class="hidden panel-glass rounded-xl px-3 py-2 h-28 flex flex-col">
         <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-white/5 pb-1 mb-1">
-          <span class="font-semibold text-slate-300">Alvin v5.6.1 Cinema 2D+3D Compiler &amp; VM Console</span>
+          <span class="font-semibold text-slate-300">Alvin v5.7 Cinema Motion &amp; Lighting Compiler &amp; VM Console</span>
           <button id="btnClearConsole" type="button" class="hover:text-white transition">Clear</button>
         </div>
         <div id="consoleOutput" class="flex-1 overflow-auto font-mono-code text-[11px] space-y-0.5 text-slate-300"></div>
@@ -267,7 +282,7 @@
 
       <!-- Live Runtime Metrics & Quick Actions -->
       <div class="panel-glass rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-slate-300">
+        <div id="devStatsRow" class="hidden flex-wrap items-center gap-3 sm:gap-4 text-slate-300">
           <span>Actors: <strong id="statActors" class="text-cyan-300 font-mono-code">0</strong></span>
           <span>Shaders: <strong id="statShaders" class="text-fuchsia-300 font-mono-code">0</strong></span>
           <span>Meshes: <strong id="statMeshes" class="text-sky-300 font-mono-code">0</strong></span>
@@ -304,6 +319,732 @@
       // 1. SIX COMPLETE ALVIN (.alv) SHOWCASE PROGRAMS (INCLUDING v2.0 FLAGSHIP)
       // =========================================================================
       const ALVIN_EXAMPLES = {
+        v57_hoops_1v1_3d: `// v57_hoops_1v1_3d.alv — Alvin v5.7 PLAYABLE 3D 1v1 STREETBALL!
+// WASD/Arrows: Move | Space: Jump & Shoot at Hoop | E: Crossover Dash!
+// Built with v5.7 fn Prefabs, Arrays, True 3D Capsules, Spring Headband, on tick Dribble & Cinema Grade!
+
+stage {
+  sky: #0b1636 -> #ff7a45;
+  ground: #1e293b;
+  city_horizon: true;
+  stars: true;
+  dust: true;
+  gravity: -26
+}
+
+post {
+  grade: "cinema";
+  bloom: 0.96;
+  flare: 0.46;
+  vignette: 0.30
+}
+
+let my_score = 0
+let cpu_score = 0
+let stamina = 100
+let court_palette = [#38bdf8, #f97316, #fde047, #34d399]
+
+hud {
+  bar my_score max 11 color #38bdf8;
+  bar cpu_score max 11 color #ef4444;
+  bar stamina max 100 color #fde047
+}
+
+camera {
+  follow: player;
+  offset: (0, 6.8, 12.5);
+  look_y: 2.2
+}
+
+light sun { dir: (0.52, -0.25, -0.82); color: #ffd29d; intensity: 2.3 }
+
+// Parameterized Alvin v5.7 Prefab for Glowing Stadium Floodlight Towers!
+fn floodlight(id, fx, fz, glow_c) {
+  actor pole_$id {
+    shape: cylinder(0.18, 11.5);
+    pos: (fx, 5.75, fz);
+    surface: metal;
+    color: #334155;
+    metal: 0.8;
+    rough: 0.25
+  }
+  actor lamp_$id {
+    shape: sphere(0.65);
+    pos: (fx, 11.8, fz);
+    color: glow_c;
+    glow: glow_c
+  }
+}
+
+// Procedurally generate 4 corner stadium lights using fn + let array indexing!
+let corners_x = [-11.5, 11.5, -11.5, 11.5]
+let corners_z = [-11.5, -11.5, 11.5, 11.5]
+for i in 0..4 {
+  floodlight(i, corners_x[i], corners_z[i], court_palette[i % 4])
+}
+
+// Painted Sunset Streetball Court + Key Lane + 3-Point Arc
+actor court_floor {
+  shape: box(18.0, 0.22, 22.0);
+  pos: (0, 0.05, 0);
+  surface: wood;
+  color: #b46936;
+  rough: 0.42
+}
+actor paint_lane {
+  shape: box(5.4, 0.25, 7.6);
+  pos: (0, 0.06, -6.6);
+  color: #0284c7;
+  rough: 0.5
+}
+actor three_pt_ring {
+  shape: torus(7.6, 0.09);
+  pos: (0, 0.18, -9.2);
+  rot.x: 90deg;
+  color: #f8fafc
+}
+
+// Sculpted Basketball Hoop Stanchion, Glass Backboard, Glowing Orange Rim & Target Sensor!
+actor hoop_pole { shape: cylinder(0.24, 6.4); pos: (0, 3.2, -10.4); surface: metal; color: #1e293b; metal: 0.7 }
+actor hoop_arm { shape: box(0.32, 0.32, 1.8); pos: (0, 5.8, -9.6); surface: metal; color: #334155 }
+actor backboard { shape: box(3.4, 2.2, 0.14); pos: (0, 5.9, -8.8); color: #e0f2fe; metal: 0.2; rough: 0.1 }
+actor backboard_box { shape: box(1.1, 0.85, 0.18); pos: (0, 5.55, -8.78); color: #f97316 }
+actor hoop_rim { shape: torus(0.68, 0.08); pos: (0, 5.2, -8.15); rot.x: 90deg; color: #ea580c; glow: #fb923c }
+actor hoop_net { shape: cylinder(0.56, 0.95); pos: (0, 4.65, -8.15); color: #f8fafc; opacity: 0.65 }
+actor hoop_target { shape: sphere(0.88); pos: (0, 5.25, -8.15); tag: hoop; color: #fde047; opacity: 0.05 }
+
+// Reusable Alvin v5.7 Full-Body Articulated Streetball Character Prefab!
+fn baller_rig(p, jersey_c, shorts_c, trim_c, skin_c, hair_c, shoe_c, tail_z) {
+  // Athletic Jersey Torso + Glowing Trim Band + Basketball Shorts
+  actor torso_$p { shape: capsule(0.42, 0.72); parent: p; pos: (0, 0.48, 0); color: jersey_c; rough: 0.42 }
+  actor trim_$p { shape: cylinder(0.45, 0.14); parent: p; pos: (0, 0.16, 0); color: trim_c; glow: trim_c }
+  actor shorts_$p { shape: cylinder(0.44, 0.46); parent: p; pos: (0, -0.10, 0); color: shorts_c; rough: 0.55 }
+
+  // Sculpted Head + Hair Fade Cap + Headband Ring + Streetball Visor Shades!
+  actor head_$p { shape: sphere(0.36); parent: p; pos: (0, 1.30, 0); color: skin_c; rough: 0.48 }
+  actor hair_$p { shape: sphere(0.37); parent: p; pos: (0, 1.42, tail_z * 0.06); color: hair_c; rough: 0.75 }
+  actor band_$p { shape: torus(0.36, 0.055); parent: p; pos: (0, 1.38, 0); rot.x: 90deg; color: trim_c; glow: trim_c }
+  actor shades_$p { shape: box(0.48, 0.13, 0.16); parent: p; pos: (0, 1.31, -tail_z * 0.30); color: #0f172a; metal: 0.85; rough: 0.12 }
+
+  // Dual Spring-Physics Flowing Headband Tails (Alvin v5.7 follow:!)
+  actor tail1_$p { shape: box(0.11, 0.10, 0.65); parent: p; pos: (-0.08, 1.36, tail_z * 0.55); color: trim_c; glow: trim_c; follow: 0.22 }
+  actor tail2_$p { shape: box(0.09, 0.08, 0.52); parent: tail1_$p; pos: (0.04, -0.04, tail_z * 0.42); color: trim_c; follow: 0.14 }
+
+  // Articulated Left & Right Arms + Wristband
+  actor arm_l_$p { shape: capsule(0.13, 0.68); parent: p; pos: (-0.56, 0.42, 0); color: skin_c; rough: 0.48 }
+  actor arm_r_$p { shape: capsule(0.13, 0.68); parent: p; pos: (0.56, 0.42, 0); color: skin_c; rough: 0.48 }
+  actor wrist_r_$p { shape: torus(0.14, 0.04); parent: arm_r_$p; pos: (0, -0.26, 0); rot.x: 90deg; color: trim_c }
+
+  // Articulated Left & Right Legs + High-Top Sneakers!
+  actor leg_l_$p { shape: capsule(0.15, 0.62); parent: p; pos: (-0.22, -0.62, 0); color: skin_c; rough: 0.48 }
+  actor leg_r_$p { shape: capsule(0.15, 0.62); parent: p; pos: (0.22, -0.62, 0); color: skin_c; rough: 0.48 }
+  actor shoe_l_$p { shape: box(0.26, 0.20, 0.52); parent: leg_l_$p; pos: (0, -0.40, -tail_z * 0.12); color: shoe_c; rough: 0.35 }
+  actor shoe_r_$p { shape: box(0.26, 0.20, 0.52); parent: leg_r_$p; pos: (0, -0.40, -tail_z * 0.12); color: shoe_c; rough: 0.35 }
+}
+
+// YOU: Cyan & Gold Streetball Star!
+actor player {
+  shape: sphere(0.20);
+  pos: (0, 1.12, 5.2);
+  tag: player;
+  color: #0ea5e9;
+  opacity: 0.01;
+  physics: dynamic;
+  trail: #38bdf8
+}
+baller_rig(player, #0284c7, #0f172a, #fde047, #e0ac69, #1e1b18, #38bdf8, 1)
+
+actor dribble_ball {
+  shape: sphere(0.36);
+  parent: player;
+  pos: (0.88, -0.35, -0.38);
+  color: #f97316;
+  rough: 0.42
+}
+
+// AI DEFENDER: Crimson & Carbon Lockdown Guard!
+actor defender {
+  shape: sphere(0.20);
+  pos: (0, 1.12, -2.5);
+  tag: defender;
+  color: #dc2626;
+  opacity: 0.01;
+  physics: dynamic;
+  ai: chase player speed 5.8;
+  trail: #ef4444
+}
+baller_rig(defender, #dc2626, #18181b, #f8fafc, #8d5524, #09090b, #ef4444, -1)
+
+// Aimed Basketball Shot Projectile + Swish Spark Burst!
+projectile basketball_shot {
+  shape: sphere(0.40);
+  color: #f97316;
+  glow: #fb923c;
+  speed: 23;
+  life: 2.2;
+  trail: #fde047
+}
+
+emitter swish_fx { count: 24; speed: 9; life: 0.85; color: #fde047 -> #38bdf8 }
+emitter block_fx { count: 16; speed: 7; life: 0.6; color: #ef4444 -> #fca5a5 }
+
+sound swish_sfx { wave: triangle; freq: 520 -> 980; dur: 0.24s }
+sound shoot_sfx { wave: sine; freq: 240 -> 420; dur: 0.14s }
+sound steal_sfx { wave: sawtooth; freq: 190 -> 95; dur: 0.22s }
+sound dash_sfx { wave: triangle; freq: 340 -> 620; dur: 0.12s }
+
+// Controls: WASD/Arrows Move, Space Jump-Shot, E Crossover Dash!
+on key KeyW { player.vz = -10.5 }
+on key ArrowUp { player.vz = -10.5 }
+on key KeyS { player.vz = 10.5 }
+on key ArrowDown { player.vz = 10.5 }
+on key KeyA { player.vx = -10.5 }
+on key ArrowLeft { player.vx = -10.5 }
+on key KeyD { player.vx = 10.5 }
+on key ArrowRight { player.vx = 10.5 }
+
+on key Space {
+  if player.grounded { player.vy = 11.2 }
+  spawn basketball_shot from player toward hoop_target;
+  play shoot_sfx
+}
+on key KeyE {
+  if stamina > 25 {
+    stamina -= 28;
+    dash player 20;
+    play dash_sfx;
+    pop "CROSSOVER!" at player
+  }
+}
+
+// Live 60 FPS v5.7 on tick: Synced Dribble Bounce, Pumping Arm & Running Strides!
+on tick {
+  dribble_ball.y = 0.42 + abs(sin(t * 8.0)) * 1.05;
+  arm_r_player.rot_x = -0.35 + abs(sin(t * 8.0)) * 0.45;
+  leg_l_player.rot_x = sin(t * 9.0) * 0.35;
+  leg_r_player.rot_x = -sin(t * 9.0) * 0.35;
+  leg_l_defender.rot_x = sin(t * 10.5) * 0.42;
+  leg_r_defender.rot_x = -sin(t * 10.5) * 0.42;
+  hoop_rim.rot_z = sin(t * 2.0) * 0.04
+}
+
+every 0.5s {
+  if stamina < 100 { stamina += 7 }
+}
+
+// Scoring & Defense Collisions!
+when basketball_shot hits hoop {
+  my_score += 2;
+  burst swish_fx at hoop_target;
+  play swish_sfx;
+  shake 0.22;
+  pop "+2 SWISH!" at hoop_target;
+  destroy basketball_shot
+}
+
+when defender hits player {
+  cpu_score += 1;
+  burst block_fx at player;
+  play steal_sfx;
+  shake 0.28;
+  pop "STEAL! +1 CPU" at player;
+  respawn defender
+}
+`,
+        v57_procedural_city_code: `// v57_procedural_city_code.alv — Alvin v5.7 PRO CODING ENGINE!
+// Parameterized fn Prefabs + Arrays & Indexing (palette[i % 4]) + for-in Loops + Math (lerp/pow/floor) + Live on tick!
+stage {
+  sky: #071129 -> #ff7a45;
+  ground: #0f172a;
+  city_horizon: true;
+  stars: true;
+  dust: true
+}
+
+post {
+  grade: "cinema";
+  bloom: 1.05;
+  flare: 0.48;
+  vignette: 0.34
+}
+
+camera {
+  orbit: 24.0;
+  height: 11.5;
+  look_y: 4.2;
+  speed: 0.16
+}
+
+light sun { dir: (0.55, -0.22, -0.8); color: #ffd29d; intensity: 2.2 }
+
+// Real Arrays & Compile-Time Variables!
+let palette = [#38bdf8, #f472b6, #fde047, #34d399]
+let ring_r = 9.5
+
+// Parameterized Reusable Scene-Builder Function (Prefab!)
+fn neon_tower(id, tx, tz, th, glow_col) {
+  actor tower_$id {
+    shape: box(2.1, th, 2.1);
+    pos: (tx, th * 0.5, tz);
+    surface: skyscraper;
+    color: #1e293b;
+    metal: 0.35;
+    rough: 0.32
+  }
+  actor beacon_$id {
+    shape: sphere(0.45);
+    pos: (tx, th + 0.65, tz);
+    color: glow_col;
+    glow: glow_col
+  }
+}
+
+// Procedurally generate an 8-tower neon skyline ring using fn + array indexing + trig math!
+for i in 0..8 {
+  let ang = i * 0.7854
+  let h = 4.5 + abs(sin(i * 1.3)) * 7.5
+  neon_tower(i, cos(ang) * ring_r, sin(ang) * ring_r, h, palette[i % 4])
+}
+
+// Central Holographic Spire & Orbiting Spline Drone!
+actor core_spire {
+  shape: capsule(1.05, 8.5);
+  pos: (0, 5.2, 0);
+  surface: tech;
+  color: #0ea5e9;
+  metal: 0.85;
+  rough: 0.14
+}
+actor core_orb {
+  shape: sphere(0.95);
+  pos: (0, 11.4, 0);
+  color: #38bdf8;
+  glow: #38bdf8
+}
+actor drone_lead {
+  shape: box(1.2, 0.32, 0.85);
+  spline: [(-7, 8.5, -5), (0, 11.2, -7), (7, 8.8, 3), (0, 7.6, 7), (-6, 9.5, 4)];
+  spline_period: 9.0;
+  bank: true;
+  color: #f472b6;
+  glow: #f472b6
+}
+actor drone_tail {
+  shape: sphere(0.32);
+  parent: drone_lead;
+  pos: (0, 0, -1.5);
+  color: #fde047;
+  glow: #fde047;
+  follow: 0.2
+}
+
+// Live 60 FPS Per-Frame Scripting!
+on tick {
+  core_orb.y = 11.4 + sin(t * 2.8) * 0.85;
+  core_spire.rot_y += 0.9 * dt
+}
+`,
+        v57_sailing_voyage_3d: `// v57_sailing_voyage_3d.alv — Alvin v5.7 3D OCEAN SAILING VOYAGE!
+// Live GPU SDF Raytracing + Water Contact Foam + 3D Spline Sailing Ship + Spring Pennant + Soaring Seagulls + Cinema Grade!
+stage {
+  render: raytrace;
+  sky: #0a1b3d -> #ff7f42;
+  ocean: #043259;
+  foam: true;
+  smooth: 0.08
+}
+
+post {
+  grade: "cinema";
+  exposure: 1.18;
+  bloom: 1.0;
+  flare: 0.58;
+  vignette: 0.35;
+  grain: 0.014
+}
+
+camera {
+  orbit: 19.5;
+  height: 5.2;
+  look_y: 2.6;
+  speed: 0.14
+}
+
+light sun { dir: (0.58, -0.19, -0.79); color: #ffd093; intensity: 2.45 }
+
+// Sculpted Sailing Galleon Gliding Along a Smooth 3D Ocean Spline with Auto-Banking!
+actor ship_hull {
+  shape: ship_hull(8.6, 2.9, 1.9);
+  spline: [(-6.5, 0.55, 5.2), (0.5, 0.68, 2.2), (6.8, 0.55, -2.0), (1.2, 0.68, -5.8), (-5.8, 0.58, -1.4)];
+  spline_period: 20.0;
+  bank: true;
+  surface: wood;
+  color: #6b3a19;
+  metal: 0.08;
+  rough: 0.52
+}
+actor stern_cabin {
+  shape: box(2.2, 1.05, 2.5);
+  parent: ship_hull;
+  pos: (0, 1.15, -2.35);
+  surface: wood;
+  color: #542c12;
+  rough: 0.55
+}
+actor stern_lantern {
+  shape: sphere(0.26);
+  parent: ship_hull;
+  pos: (0, 2.0, -3.75);
+  color: #ffe08a;
+  glow: #ff9e1b
+}
+actor main_mast {
+  shape: cylinder(0.12, 7.6);
+  parent: ship_hull;
+  pos: (0, 4.1, 0.2);
+  surface: wood;
+  color: #42220d;
+  rough: 0.65
+}
+actor main_sail_low {
+  shape: curved_sail(3.6, 2.3, 0.72);
+  parent: ship_hull;
+  pos: (0, 3.05, 0.4);
+  surface: fabric;
+  color: #fff6e5;
+  rough: 0.75
+}
+actor main_sail_top {
+  shape: curved_sail(2.6, 1.75, 0.54);
+  parent: ship_hull;
+  pos: (0, 5.35, 0.4);
+  surface: fabric;
+  color: #fde68a;
+  rough: 0.75
+}
+// Secondary Spring-Physics Red Pennant Streaming Behind the Topmast!
+actor mast_pennant {
+  shape: box(0.12, 0.36, 1.45);
+  parent: ship_hull;
+  pos: (0, 7.65, -0.7);
+  color: #ef4444;
+  rough: 0.5;
+  follow: 0.22
+}
+
+// Coastal Sea Stack & Lighthouse with Live Water Contact Foam!
+actor cliff_main { shape: rock_crag(3.4); pos: (-13.5, 0.5, -10.5); surface: stone; color: #52525b; rough: 0.88 }
+actor lighthouse_tower { shape: cylinder(1.15, 7.6); pos: (-13.5, 5.2, -10.5); surface: stone; color: #f1f5f9; rough: 0.55 }
+actor lighthouse_band { shape: cylinder(1.2, 1.8); pos: (-13.5, 5.8, -10.5); surface: stone; color: #dc2626; rough: 0.55 }
+actor lighthouse_lamp { shape: sphere(0.82); pos: (-13.5, 9.4, -10.5); color: #fff4b8; glow: #ffe066 }
+
+// Reef Rock & Glowing Buoy (both with Live Shoreline Contact Foam!)
+actor reef_rock { shape: rock_crag(1.9); pos: (10.2, 0.2, -4.8); surface: stone; color: #475569; rough: 0.9 }
+
+// Soaring Seagulls Banking Along 3D Splines Overhead!
+actor gull_1 {
+  shape: box(1.35, 0.12, 0.36);
+  spline: [(-8.0, 6.8, -3.0), (0.0, 8.2, -5.5), (8.0, 7.0, -1.0), (2.0, 7.8, 5.5), (-6.0, 7.2, 3.5)];
+  spline_period: 9.0;
+  bank: true;
+  color: #f8fafc;
+  rough: 0.4
+}
+actor gull_2 {
+  shape: box(1.15, 0.11, 0.32);
+  spline: [(7.0, 7.5, 3.5), (-1.5, 8.6, 5.0), (-7.8, 7.2, 0.5), (-1.0, 7.9, -5.2), (5.5, 7.4, -2.5)];
+  spline_period: 10.5;
+  bank: true;
+  color: #e2e8f0;
+  rough: 0.4
+}
+
+sound shipHorn { wave: sawtooth; freq: 138 -> 122; dur: 0.55s }
+on key Space { play shipHorn; shake 0.18 }
+`,
+        v57_anime_fox_2d: `// v57_anime_fox_2d.alv — Alvin v5.7 NIGHT-AND-DAY 2D CINEMA!
+// 2D Dynamic Moonlight + Rim Highlights + Spring Tail Physics + Velocity Smear + Spline Fireflies + DoF Camera!
+stage {
+  mode: "2d"
+  sky: #090d1f -> #1e2952
+  ground: #0f2922 -> #071713
+  shimmer: true
+  sunbeams: true
+  ambient_tint: #090d1f
+  ambient_alpha: 0.24
+  light_pos: (190, -135)
+  light_color: #fde68a
+}
+
+camera {
+  track: fox_body
+  zoom: 1.06 <~> 1.14 every 5.0s ease smooth
+  blur_bg: true
+}
+
+// Moonlit Sky + Parallax Background Forest (automatically DoF blurred via blur_bg!)
+actor moon {
+  shape: circle(44)
+  pos: (195, -135)
+  color: #fef9c3 -> #fde047
+  glow: 36
+  layer: bg
+}
+for i in 0..5 {
+  actor pine_bg_$i {
+    shape: triangle(95 + (i % 2) * 30, 195 + (i % 3) * 35)
+    pos: (-310 + i * 145, 35)
+    color: #0f1f2e -> #09131c
+    layer: bg
+  }
+}
+
+// Midground Glowing Torii Silhouette & Mist
+actor hill_mid {
+  shape: ellipse(460, 95)
+  pos: (0, 125)
+  color: #13382e -> #0b221c
+  layer: mid
+}
+actor lantern_post {
+  shape: rounded_rect(10, 88, 4)
+  pos: (155, 62)
+  color: #3f2818
+  stroke: #1a0f08
+  stroke_w: 2
+  layer: mid
+}
+actor lantern_orb {
+  shape: circle(14)
+  pos: (155, 22)
+  color: #fef08a -> #f97316
+  glow: 26
+  layer: mid
+}
+
+// Main Character: Leaping Spirit Fox with Velocity Smear + Moonlight Rim Light + Spring Tail Chain!
+actor fox_body {
+  shape: path("M -42 6 C -42 -16 -12 -22 18 -14 C 36 -8 44 4 36 16 C 18 24 -26 22 -42 6 Z")
+  pos: (-180, 62)
+  x: -210 <~> 195 every 4.2s ease smooth
+  y: 78 <~> -12 every 1.05s ease bounce
+  rot.z: -0.14 <~> 0.14 every 1.05s ease smooth
+  color: #fb923c -> #c2410c
+  stroke: #431407
+  stroke_w: 3
+  rim: #bae6fd
+  squash: 0.22
+  smear: true
+  shadow: true
+  layer: fg
+}
+actor fox_head {
+  shape: path("M -18 -10 C -12 -24 14 -24 22 -6 C 28 2 14 14 -6 12 C -20 10 -22 0 -18 -10 Z")
+  parent: fox_body
+  pos: (34, -14)
+  rot.z: -0.1 <~> 0.12 every 1.05s ease smooth
+  color: #fdba74 -> #ea580c
+  stroke: #431407
+  stroke_w: 2.8
+  rim: #fef08a
+  layer: fg
+}
+actor fox_ear_l {
+  shape: path("M -8 4 L -2 -26 L 10 2 Z")
+  parent: fox_head
+  pos: (-6, -16)
+  color: #ea580c
+  stroke: #431407
+  stroke_w: 2.5
+  follow: 0.24
+  layer: fg
+}
+actor fox_ear_r {
+  shape: path("M -8 4 L 4 -24 L 10 2 Z")
+  parent: fox_head
+  pos: (8, -15)
+  color: #fb923c
+  stroke: #431407
+  stroke_w: 2.5
+  follow: 0.28
+  layer: fg
+}
+actor fox_eye {
+  shape: ellipse(4.5, 5.5)
+  parent: fox_head
+  pos: (10, -4)
+  color: #fef08a
+  stroke: #1e293b
+  stroke_w: 1.5
+  glow: 8
+  blink: 3.2
+  layer: fg
+}
+// Secondary Spring-Physics Flowing Scarf & 3-Segment Fox Tail!
+actor fox_scarf {
+  shape: path("M 0 -5 C -22 -14 -48 -6 -66 4 C -46 12 -18 10 0 4 Z")
+  parent: fox_body
+  pos: (16, -2)
+  color: #38bdf8 -> #0284c7
+  stroke: #0c4a6e
+  stroke_w: 2.2
+  rim: #e0f2fe
+  follow: 0.16
+  layer: fg
+}
+actor fox_tail_1 {
+  shape: ellipse(26, 14)
+  parent: fox_body
+  pos: (-46, 2)
+  color: #fb923c -> #ea580c
+  stroke: #431407
+  stroke_w: 2.6
+  rim: #bae6fd
+  follow: 0.18
+  layer: fg
+}
+actor fox_tail_2 {
+  shape: ellipse(22, 12)
+  parent: fox_tail_1
+  pos: (-24, -4)
+  color: #fdba74 -> #fb923c
+  stroke: #431407
+  stroke_w: 2.4
+  follow: 0.14
+  layer: fg
+}
+actor fox_tail_tip {
+  shape: ellipse(14, 9)
+  parent: fox_tail_2
+  pos: (-18, -3)
+  color: #fef9c3
+  stroke: #431407
+  stroke_w: 2.2
+  glow: 10
+  follow: 0.11
+  layer: fg
+}
+
+// Smooth Catmull-Rom Spline Glowing Fireflies!
+actor firefly_1 {
+  shape: circle(5)
+  spline: [(-240, 20), (-80, -75), (95, -20), (220, -85), (120, 45), (-110, 55)]
+  spline_period: 6.5
+  color: #fef08a
+  glow: 22
+  smear: true
+  layer: fg
+}
+actor firefly_2 {
+  shape: circle(4.5)
+  spline: [(210, -40), (60, -95), (-130, -30), (-210, 40), (-40, 25), (140, -15)]
+  spline_period: 5.4
+  color: #67e8f9
+  glow: 20
+  smear: true
+  layer: fg
+}
+actor firefly_3 {
+  shape: circle(4)
+  spline: [(-160, -60), (20, 35), (185, -35), (45, -105), (-120, -20)]
+  spline_period: 7.2
+  color: #fde047
+  glow: 18
+  layer: fg
+}
+`,
+        v57_cinema_manta_3d: `// v57_cinema_manta_3d.alv — Alvin v5.7 NIGHT-AND-DAY 3D RAYTRACED CINEMA!
+// Live GPU SDF Raytracing + Water Contact Foam + Smooth-Blend Reef + 3D Spline Banking Manta + Cinema Color Grade!
+stage {
+  render: raytrace
+  sky: #071936 -> #ff8c52
+  ocean: #04395e
+  foam: true
+  smooth: 0.48
+  sun: (0.42, 0.22, -0.88)
+}
+
+post {
+  grade: "cinema"
+  bloom: 0.92
+  flare: 0.55
+  vignette: 0.34
+  grain: 0.014
+}
+
+camera {
+  orbit: (18, 6.2, 0.14)
+  look: (0, 2.2, 0)
+}
+
+// Sculpted Coastal Coral Arch & Sea Stacks (with Live Water Contact Foam!)
+actor reef_pillar_l {
+  shape: rock_crag(2.6, 5.2, 2.4)
+  pos: (-5.5, 1.4, -2.5)
+  color: #3f4d59
+  surface: stone
+  roughness: 0.72
+}
+actor reef_pillar_r {
+  shape: rock_crag(2.4, 4.4, 2.2)
+  pos: (5.8, 1.1, 2.0)
+  color: #4a5568
+  surface: stone
+  roughness: 0.72
+}
+actor reef_beacon {
+  shape: sphere(0.75)
+  pos: (-5.5, 4.6, -2.5)
+  color: #fef08a
+  glow: #fbbf24
+}
+
+// Smooth-Blended Sky Manta Gliding Along a 3D Catmull-Rom Spline with Auto-Banking!
+actor manta_core {
+  shape: sphere(1.35)
+  spline: [(-8.5, 3.2, -5.5), (0.0, 5.4, -2.2), (8.5, 2.6, 2.5), (2.2, 4.2, 7.5), (-6.8, 2.8, 4.2)]
+  spline_period: 8.5
+  bank: true
+  color: #0ea5e9
+  metalness: 0.25
+  roughness: 0.22
+}
+actor manta_wing_l {
+  shape: box(2.8, 0.26, 1.4)
+  parent: manta_core
+  pos: (-1.6, 0.0, 0.1)
+  color: #38bdf8
+  metalness: 0.3
+  roughness: 0.2
+  follow: 0.24
+}
+actor manta_wing_r {
+  shape: box(2.8, 0.26, 1.4)
+  parent: manta_core
+  pos: (1.6, 0.0, 0.1)
+  color: #38bdf8
+  metalness: 0.3
+  roughness: 0.2
+  follow: 0.24
+}
+// Glowing Spirit Orbs Trailing the Manta with Spring Physics!
+actor orb_1 {
+  shape: sphere(0.42)
+  parent: manta_core
+  pos: (0.0, 0.2, -2.2)
+  color: #67e8f9
+  glow: #22d3ee
+  follow: 0.18
+}
+actor orb_2 {
+  shape: sphere(0.32)
+  parent: orb_1
+  pos: (0.0, 0.1, -1.6)
+  color: #fef08a
+  glow: #facc15
+  follow: 0.13
+}
+`,
         frog_pro_v56: `// frog_pro_v56.alv — Alvin v5.6 PRO 2D CINEMA!
 // Custom SVG Bezier Paths (path("...")) + Auto Squash-and-Stretch (squash: 0.38)
 // + Soft Drop Shadows + Gloss Highlights + Animated Pond Water Shimmer (shimmer: true)!
@@ -4995,7 +5736,7 @@ when striker hits target {
         }
         interpName(str) {
           if (typeof str !== 'string' || !str.includes('$')) return str;
-          return str.replace(/\$([a-zA-Z_][a-zA-Z0-9_]*)/g, (_, k) => (this.env[k] !== undefined ? String(this.env[k]) : '$' + k));
+          return str.replace(/\$([a-zA-Z_][a-zA-Z0-9_]*)/g, (_, k) => { const v = this.env[k]; return v !== undefined ? String((typeof v === 'object' && v !== null && v.val !== undefined) ? v.val : v) : '$' + k; });
         }
 
         parseProgram() {
@@ -5013,8 +5754,10 @@ when striker hits target {
             sounds: {},
             vars: {},
             fns: {},
+            prefabs: {},
             timers: [],
             timelines: [],
+            tickHandlers: [],
             keyHandlers: [],
             collisionRules: []
           };
@@ -5086,23 +5829,57 @@ when striker hits target {
             this.next();
             const name = this.interpName(this.next().val);
             this.expect('=');
-            ast.vars[name] = this.parseValue();
+            const valObj = this.parseValue();
+            ast.vars[name] = valObj;
+            this.env[name] = (valObj && valObj.kind === 'num') ? valObj.val : valObj;
           } else if (kw === 'fn') {
             this.next();
             const name = this.next().val;
+            const params = [];
             if (this.peek().val === '(') {
               this.next();
-              while (this.peek().val !== ')' && this.peek().type !== 'EOF') this.next();
+              while (this.peek().val !== ')' && this.peek().type !== 'EOF') {
+                const pt = this.next().val;
+                if (pt !== ',') params.push(pt);
+              }
               this.expect(')');
             }
-            ast.fns[name] = this.parseActionBlock();
+            const savedI = this.i;
+            this.expect('{');
+            const bodyStart = this.i;
+            let depth = 1;
+            let isPrefab = false;
+            const topKws = new Set(['actor', 'light', 'mesh', 'for', 'repeat', 'let', 'emitter', 'sound']);
+            while (this.peek().type !== 'EOF' && depth > 0) {
+              const tk = this.next();
+              if (depth === 1 && topKws.has(tk.val)) isPrefab = true;
+              if (tk.val === '{') depth++;
+              else if (tk.val === '}') depth--;
+            }
+            const bodyEnd = this.i - 1;
+            if (isPrefab || params.length > 0) {
+              ast.prefabs[name] = { params, bodyStart, bodyEnd };
+            }
+            if (!isPrefab) {
+              this.i = savedI;
+              ast.fns[name] = this.parseActionBlock();
+            }
           } else if (kw === 'for') {
             this.next();
             const varName = this.next().val;
             this.expect('in');
-            const startVal = Math.floor(this.parseExpr().val);
-            this.expect('..');
-            const endVal = Math.floor(this.parseExpr().val);
+            let iterList = null;
+            if (this.peek().val === '[') {
+              iterList = this.parseValue().items;
+            } else if (this.peek().type === 'IDENT' && this.env[this.peek().val] && this.env[this.peek().val].kind === 'list') {
+              iterList = this.env[this.next().val].items;
+            }
+            let startVal = 0, endVal = 0;
+            if (!iterList) {
+              startVal = Math.floor(this.parseExpr().val);
+              this.expect('..');
+              endVal = Math.floor(this.parseExpr().val);
+            }
             this.expect('{');
             const bodyStart = this.i;
             let depth = 1;
@@ -5114,11 +5891,20 @@ when striker hits target {
             const bodyEnd = this.i - 1;
             const afterLoop = this.i;
             const prevEnv = this.env[varName];
-            const limit = Math.min(endVal, startVal + 64);
-            for (let idx = startVal; idx < limit; idx++) {
-              this.env[varName] = idx;
-              this.i = bodyStart;
-              while (this.i < bodyEnd) this.parseTopLevel(ast);
+            if (iterList) {
+              for (let idx = 0; idx < Math.min(64, iterList.length); idx++) {
+                const it = iterList[idx];
+                this.env[varName] = (it && it.kind === 'num') ? it.val : it;
+                this.i = bodyStart;
+                while (this.i < bodyEnd) this.parseTopLevel(ast);
+              }
+            } else {
+              const limit = Math.min(endVal, startVal + 64);
+              for (let idx = startVal; idx < limit; idx++) {
+                this.env[varName] = idx;
+                this.i = bodyStart;
+                while (this.i < bodyEnd) this.parseTopLevel(ast);
+              }
             }
             if (prevEnv === undefined) delete this.env[varName];
             else this.env[varName] = prevEnv;
@@ -5162,10 +5948,15 @@ when striker hits target {
             ast.timelines.push({ duration: durTok.val, loop, events });
           } else if (kw === 'on') {
             this.next();
-            this.expect('key');
-            const keyTok = this.next();
-            const stmts = this.parseActionBlock();
-            ast.keyHandlers.push({ key: keyTok.val, stmts });
+            if (this.peek().val === 'tick') {
+              this.next();
+              ast.tickHandlers.push(this.parseActionBlock());
+            } else {
+              this.expect('key');
+              const keyTok = this.next();
+              const stmts = this.parseActionBlock();
+              ast.keyHandlers.push({ key: keyTok.val, stmts });
+            }
           } else if (kw === 'when') {
             this.next();
             const left = this.interpName(this.next().val);
@@ -5173,6 +5964,30 @@ when striker hits target {
             const right = this.interpName(this.next().val);
             const stmts = this.parseActionBlock();
             ast.collisionRules.push({ left, right, stmts });
+          } else if (ast.prefabs[kw] && this.peek(1).val === '(') {
+            const pf = ast.prefabs[kw];
+            this.next();
+            this.expect('(');
+            const argVals = [];
+            while (this.peek().val !== ')' && this.peek().type !== 'EOF') {
+              argVals.push(this.parseValue());
+              if (this.peek().val === ',') this.next();
+            }
+            this.expect(')');
+            const afterCall = this.i;
+            const savedEnv = {};
+            pf.params.forEach((pName, pi) => {
+              savedEnv[pName] = this.env[pName];
+              const av = argVals[pi];
+              this.env[pName] = (av && av.kind === 'num') ? av.val : av;
+            });
+            this.i = pf.bodyStart;
+            while (this.i < pf.bodyEnd) this.parseTopLevel(ast);
+            pf.params.forEach((pName) => {
+              if (savedEnv[pName] === undefined) delete this.env[pName];
+              else this.env[pName] = savedEnv[pName];
+            });
+            this.i = afterCall;
           } else {
             throw new Error(`Unknown top-level keyword '${kw}' on line ${this.peek().line}`);
           }
@@ -5239,6 +6054,16 @@ when striker hits target {
 
         parseValue() {
           const t = this.peek();
+          if (t.val === '[') {
+            this.next();
+            const items = [];
+            while (this.peek().val !== ']' && this.peek().type !== 'EOF') {
+              items.push(this.parseValue());
+              if (this.peek().val === ',') this.next();
+            }
+            this.expect(']');
+            return { kind: 'list', items };
+          }
           if (t.val === '(') {
             this.next();
             const vals = [];
@@ -5252,20 +6077,23 @@ when striker hits target {
 
           const first = this.parseExpr();
           const nxt = this.peek();
-          if (nxt.type === 'OP' && ['->', '<~>', '~>'].includes(nxt.val)) {
-            const op = this.next().val;
+          if ((nxt.type === 'OP' && ['->', '<~>', '~>'].includes(nxt.val)) || (nxt.type === 'IDENT' && (nxt.val === 'osc' || nxt.val === 'to'))) {
+            let op = this.next().val;
+            if (op === 'osc') op = '<~>';
+            else if (op === 'to') op = '->';
             const second = this.parseExpr();
-            let period = 2.0;
+            let duration = null;
+            let repeatEvery = null;
             let ease = 'smooth';
-            if (this.peek().val === 'every' || this.peek().val === 'over') {
-              this.next();
-              period = this.parseExpr().val;
+            while (['every', 'over', 'ease'].includes(this.peek().val)) {
+              const kw = this.next().val;
+              if (kw === 'over') duration = this.parseExpr().val;
+              else if (kw === 'every') repeatEvery = this.parseExpr().val;
+              else if (kw === 'ease') ease = this.next().val;
             }
-            if (this.peek().val === 'ease') {
-              this.next();
-              ease = this.next().val;
-            }
-            return { kind: 'motion', op, from: first, to: second, period, ease };
+            const period = duration !== null ? duration : (repeatEvery !== null ? repeatEvery : 2.0);
+            const rep = repeatEvery !== null ? repeatEvery : period;
+            return { kind: 'motion', op, from: first, to: second, period, repeatEvery: rep, ease };
           }
           return first;
         }
@@ -5334,6 +6162,13 @@ when striker hits target {
               if (fnName === 'sqrt') return { kind: 'num', val: Math.sqrt(Math.max(0, args[0] || 0)), unit: '' };
               if (fnName === 'min') return { kind: 'num', val: Math.min(...args), unit: '' };
               if (fnName === 'max') return { kind: 'num', val: Math.max(...args), unit: '' };
+              if (fnName === 'lerp') return { kind: 'num', val: (args[0] || 0) + ((args[1] || 0) - (args[0] || 0)) * (args[2] || 0), unit: '' };
+              if (fnName === 'clamp') return { kind: 'num', val: Math.max(args[1] || 0, Math.min(args[2] !== undefined ? args[2] : 1, args[0] || 0)), unit: '' };
+              if (fnName === 'floor') return { kind: 'num', val: Math.floor(args[0] || 0), unit: '' };
+              if (fnName === 'ceil') return { kind: 'num', val: Math.ceil(args[0] || 0), unit: '' };
+              if (fnName === 'round') return { kind: 'num', val: Math.round(args[0] || 0), unit: '' };
+              if (fnName === 'pow') return { kind: 'num', val: Math.pow(args[0] || 0, args[1] !== undefined ? args[1] : 2), unit: '' };
+              if (fnName === 'atan2') return { kind: 'num', val: Math.atan2(args[0] || 0, args[1] || 1), unit: '' };
               if (fnName === 'rand') {
                 const a = args[0] !== undefined ? args[0] : 0;
                 const b = args[1] !== undefined ? args[1] : 1;
@@ -5341,8 +6176,17 @@ when striker hits target {
               }
               return { kind: 'call', name: fnName, args };
             }
+            if (this.peek().val === '[' && this.env[t.val] && this.env[t.val].kind === 'list') {
+              this.next();
+              const idxRaw = Math.floor(this.parseExpr().val || 0);
+              this.expect(']');
+              const arr = this.env[t.val].items;
+              if (!arr.length) return { kind: 'num', val: 0, unit: '' };
+              return arr[((idxRaw % arr.length) + arr.length) % arr.length];
+            }
             if (this.env[t.val] !== undefined) {
-              return { kind: 'num', val: this.env[t.val], unit: '' };
+              const ev = this.env[t.val];
+              return (typeof ev === 'object' && ev !== null && ev.kind) ? ev : { kind: 'num', val: ev, unit: '' };
             }
             return { kind: 'ident', val: this.interpName(t.val) };
           }
@@ -5430,10 +6274,21 @@ when striker hits target {
             const target = this.interpName(this.next().val);
             return { cmd: 'impulse', target, vec: this.parseValue() };
           }
-          const lhs = this.interpName(this.next().val);
+          const lhsTok = this.next();
+          const lhs = this.interpName(lhsTok.val);
           const op = this.next().val;
-          const rhs = this.parseExpr();
-          return { cmd: 'assign', lhs, op, rhs: rhs.val };
+          const exprTokens = [];
+          let parenD = 0;
+          while (this.peek().type !== 'EOF') {
+            const pk = this.peek();
+            if (parenD === 0 && (pk.val === ';' || pk.val === '}' || (pk.line !== lhsTok.line && exprTokens.length > 0))) break;
+            if (pk.val === '(') parenD++;
+            else if (pk.val === ')') parenD = Math.max(0, parenD - 1);
+            exprTokens.push(this.next());
+          }
+          const exprStr = exprTokens.map(tk => tk.val).join(' ');
+          const numVal = (exprTokens.length === 1 && exprTokens[0].type === 'NUM') ? exprTokens[0].val : null;
+          return { cmd: 'assign', lhs, op, rhs: numVal !== null ? numVal : { kind: 'expr', exprStr } };
         }
       }
 
@@ -5595,24 +6450,90 @@ when striker hits target {
         }
         play(def) {
           if (!this.enabled || !def || !this.ensure()) return;
-          const now = this.ctx.currentTime;
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = (def.wave && def.wave.val) || 'sine';
-          const dur = (def.dur && def.dur.val) || 0.2;
-          if (def.freq && def.freq.kind === 'motion') {
-            osc.frequency.setValueAtTime(Math.max(20, def.freq.from.val), now);
-            osc.frequency.exponentialRampToValueAtTime(Math.max(20, def.freq.to.val), now + dur);
-          } else {
-            osc.frequency.setValueAtTime((def.freq && def.freq.val) || 440, now);
+          const ctx = this.ctx;
+          const now = ctx.currentTime;
+          const kind = (def.wave && def.wave.val) || 'sine';
+          const dur = Math.max(0.05, (def.dur && def.dur.val) || 0.25);
+          const fStart = (def.freq && def.freq.kind === 'motion') ? Math.max(24, def.freq.from.val) : Math.max(24, (def.freq && def.freq.val) || 440);
+          const fEnd = (def.freq && def.freq.kind === 'motion') ? Math.max(24, def.freq.to.val) : fStart;
+
+          const out = ctx.createGain();
+          out.connect(ctx.destination);
+          if (this.mediaDest) out.connect(this.mediaDest);
+
+          if (kind === 'snare') {
+            const bufLen = Math.floor(ctx.sampleRate * Math.min(dur, 0.5));
+            const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+            const ch = buf.getChannelData(0);
+            for (let i = 0; i < bufLen; i++) ch[i] = Math.random() * 2 - 1;
+            const noise = ctx.createBufferSource(); noise.buffer = buf;
+            const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = 0.9;
+            out.gain.setValueAtTime(0.26, now);
+            out.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            noise.connect(bp); bp.connect(out);
+            noise.start(now); noise.stop(now + dur + 0.02);
+            return;
           }
-          gain.gain.setValueAtTime(0.28, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          if (this.mediaDest) gain.connect(this.mediaDest);
-          osc.start(now);
-          osc.stop(now + dur + 0.02);
+
+          if (kind === 'drum' || kind === 'kick') {
+            const osc = ctx.createOscillator(); osc.type = 'sine';
+            osc.frequency.setValueAtTime(Math.max(85, fStart * 0.4), now);
+            osc.frequency.exponentialRampToValueAtTime(38, now + Math.min(dur, 0.22));
+            out.gain.setValueAtTime(0.42, now);
+            out.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            osc.connect(out); osc.start(now); osc.stop(now + dur + 0.02);
+            return;
+          }
+
+          if (kind === 'pad') {
+            const filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 980;
+            const atk = Math.min(0.18, dur * 0.35);
+            out.gain.setValueAtTime(0.001, now);
+            out.gain.linearRampToValueAtTime(0.22, now + atk);
+            out.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            filt.connect(out);
+            [-5, 5].forEach((det, idx) => {
+              const o = ctx.createOscillator();
+              o.type = idx === 0 ? 'triangle' : 'sine';
+              o.detune.value = det;
+              o.frequency.setValueAtTime(fStart, now);
+              if (fEnd !== fStart) o.frequency.exponentialRampToValueAtTime(fEnd, now + dur);
+              o.connect(filt); o.start(now); o.stop(now + dur + 0.03);
+            });
+            return;
+          }
+
+          if (kind === 'pluck' || kind === 'bell') {
+            const filt = ctx.createBiquadFilter(); filt.type = 'lowpass';
+            filt.frequency.setValueAtTime(kind === 'bell' ? 4200 : 2200, now);
+            filt.frequency.exponentialRampToValueAtTime(480, now + dur);
+            out.gain.setValueAtTime(0.001, now);
+            out.gain.linearRampToValueAtTime(0.26, now + 0.008);
+            out.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            filt.connect(out);
+            const ratios = kind === 'bell' ? [1.0, 2.756] : [1.0, 2.0];
+            ratios.forEach((mul, idx) => {
+              const o = ctx.createOscillator();
+              o.type = idx === 0 ? 'triangle' : 'sine';
+              o.frequency.setValueAtTime(fStart * mul, now);
+              if (fEnd !== fStart) o.frequency.exponentialRampToValueAtTime(fEnd * mul, now + dur);
+              const g = ctx.createGain(); g.gain.value = idx === 0 ? 0.8 : 0.28;
+              o.connect(g); g.connect(filt); o.start(now); o.stop(now + dur + 0.03);
+            });
+            return;
+          }
+
+          // Warm smoothed standard waveform (anti-click ramp + gentle 2.8kHz low-pass)
+          const osc = ctx.createOscillator();
+          const filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 2800;
+          osc.type = ['sine', 'triangle', 'sawtooth', 'square'].includes(kind) ? kind : 'triangle';
+          osc.frequency.setValueAtTime(fStart, now);
+          if (fEnd !== fStart) osc.frequency.exponentialRampToValueAtTime(fEnd, now + dur);
+          out.gain.setValueAtTime(0.001, now);
+          out.gain.linearRampToValueAtTime(0.24, now + Math.min(0.012, dur * 0.2));
+          out.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(filt); filt.connect(out);
+          osc.start(now); osc.stop(now + dur + 0.02);
         }
       }
 
@@ -5666,6 +6587,7 @@ when striker hits target {
           u_sunVis: { value: 1.0 },
           u_vignette: { value: 0.35 },
           u_grain: { value: 0.015 },
+          u_grade: { value: 0.0 },
           u_time: { value: 0 }
         },
         vertexShader: `
@@ -5686,6 +6608,7 @@ when striker hits target {
           uniform float u_sunVis;
           uniform float u_vignette;
           uniform float u_grain;
+          uniform float u_grade;
           uniform float u_time;
           varying vec2 vUv;
 
@@ -5781,6 +6704,28 @@ when striker hits target {
               col += (fl / 9.0) * vec3(1.15, 0.92, 0.78) * u_flare * 0.65;
             }
 
+            // 3d. v5.7 Filmic Color Grading Presets (1=cinema, 2=anime, 3=noir, 4=golden)
+            if (u_grade > 0.5 && u_grade < 1.5) {
+              // Cinema: subtle teal shadows + warm highlights + S-curve contrast
+              float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+              vec3 shadows = vec3(0.90, 1.03, 1.12);
+              vec3 highs = vec3(1.10, 1.01, 0.91);
+              col *= mix(shadows, highs, smoothstep(0.18, 0.78, lum));
+              col = smoothstep(vec3(0.02), vec3(0.98), col);
+            } else if (u_grade >= 1.5 && u_grade < 2.5) {
+              // Anime: vivid saturation + crisp lifted highlights
+              float lum = dot(col, vec3(0.299, 0.587, 0.114));
+              col = mix(vec3(lum), col, 1.32) * 1.06;
+            } else if (u_grade >= 2.5 && u_grade < 3.5) {
+              // Noir: dramatic high-contrast monochrome with cool silver tint
+              float lum = dot(col, vec3(0.299, 0.587, 0.114));
+              lum = smoothstep(0.08, 0.92, lum);
+              col = vec3(lum * 0.95, lum * 0.98, lum * 1.06);
+            } else if (u_grade >= 3.5) {
+              // Golden Hour: warm amber glow
+              col *= vec3(1.14, 1.02, 0.84);
+            }
+
             // 4. Filmic Vignette & Subtle Organic Film Grain
             vec2 c = vUv - 0.5;
             col *= clamp(1.0 - dot(c, c) * u_vignette * 1.35, 0.4, 1.0);
@@ -5808,6 +6753,7 @@ when striker hits target {
           u_skyHor: { value: new THREE.Color('#ff8345') },
           u_oceanCol: { value: new THREE.Color('#053863') },
           u_hasOcean: { value: 1.0 },
+          u_foam: { value: 0.0 },
           u_smooth: { value: 0.35 },
           u_count: { value: 0 },
           u_objPosType: { value: Array.from({ length: RT_MAX_OBJ }, () => new THREE.Vector4()) },
@@ -5833,6 +6779,7 @@ when striker hits target {
           uniform vec3 u_skyHor;
           uniform vec3 u_oceanCol;
           uniform float u_hasOcean;
+          uniform float u_foam;
           uniform float u_smooth;
           uniform int u_count;
           uniform vec4 u_objPosType[MAX_OBJ];
@@ -6134,6 +7081,15 @@ when striker hits target {
               vec3 H = normalize(normalize(u_sunDir) - rd);
               float glint = pow(max(dot(N, H), 0.0), 260.0) * 3.8 + pow(max(dot(N, H), 0.0), 28.0) * 0.35;
               vec3 wCol = mix(u_oceanCol * 0.35, refl, fres) + vec3(1.8, 1.15, 0.65) * glint;
+              // v5.7 Live SDF Water Contact Foam & Shimmering Caustics!
+              if (u_foam > 0.5) {
+                float dSurf = mapScene(op).x;
+                float foamNoise = 0.5 + 0.5 * sin(op.x * 3.1 + u_time * 2.4) * cos(op.z * 2.9 - u_time * 2.1);
+                float foamRing = smoothstep(1.45, 0.05, dSurf) * smoothstep(0.28, 0.72, foamNoise + (1.0 - clamp(dSurf, 0.0, 1.0)) * 0.55);
+                float caustic = pow(max(0.0, sin(op.x * 1.8 + u_time * 1.5) * sin(op.z * 1.9 - u_time * 1.3)), 4.0) * smoothstep(3.2, 0.2, dSurf);
+                wCol = mix(wCol, vec3(0.92, 0.97, 1.0), clamp(foamRing * 0.82, 0.0, 0.85));
+                wCol += vec3(0.35, 0.82, 0.95) * caustic * 0.42;
+              }
               float fog = 1.0 - exp(-tOcean * tOcean * 0.00012);
               col = mix(wCol, u_skyHor, clamp(fog, 0.0, 1.0));
             } else if (hitId >= 0.0) {
@@ -6209,9 +7165,36 @@ when striker hits target {
       const ctx2d = canvas2d ? canvas2d.getContext('2d') : null;
       const rt2d = { active: false, actors: {}, list: [], particles: [], popups: [], camX: 0, camY: 0, zoom: 1.0 };
 
+      function evalCatmullRom(pts, u, closed = true) {
+        const n = pts.length;
+        if (n === 0) return { p: [0, 0, 0], t: [1, 0, 0] };
+        if (n === 1) return { p: pts[0].slice(), t: [1, 0, 0] };
+        const dims = pts[0].length;
+        const wrapped = ((u % 1) + 1) % 1;
+        const f = wrapped * (closed ? n : (n - 1));
+        const seg = Math.min(closed ? n - 1 : n - 2, Math.floor(f));
+        const s = f - seg;
+        const at = (i) => closed ? pts[((i % n) + n) % n] : pts[Math.max(0, Math.min(n - 1, i))];
+        const p0 = at(seg - 1), p1 = at(seg), p2 = at(seg + 1), p3 = at(seg + 2);
+        const s2 = s * s, s3 = s2 * s;
+        const out = [], tan = [];
+        for (let k = 0; k < dims; k++) {
+          const v0 = p0[k] || 0, v1 = p1[k] || 0, v2 = p2[k] || 0, v3 = p3[k] || 0;
+          out[k] = 0.5 * ((2 * v1) + (-v0 + v2) * s + (2 * v0 - 5 * v1 + 4 * v2 - v3) * s2 + (-v0 + 3 * v1 - 3 * v2 + v3) * s3);
+          tan[k] = 0.5 * ((-v0 + v2) + 2 * (2 * v0 - 5 * v1 + 4 * v2 - v3) * s + 3 * (-v0 + 3 * v1 - 3 * v2 + v3) * s2);
+        }
+        return { p: out, t: tan };
+      }
+
+      function parseSplinePoints(prop) {
+        if (!prop || prop.kind !== 'list' || !prop.items.length) return null;
+        return prop.items.map(it => (it.kind === 'vec' ? it.vals.map(v => v.val) : [0, 0, 0]));
+      }
+
       function build2DFromAST(ast) {
         rt2d.active = true;
         rt2d.actors = {}; rt2d.list = []; rt2d.particles = []; rt2d.popups = [];
+        rt2d.camX = 0; rt2d.camY = 0; rt2d.zoom = 1.0;
         if (canvas2d) canvas2d.classList.remove('hidden');
 
         ast.actors.forEach((a, idx) => {
@@ -6220,18 +7203,29 @@ when striker hits target {
           const pivV = p.pivot && p.pivot.kind === 'vec' ? p.pivot.vals.map(x => x.val) : [0, 0];
           const layerName = (p.layer && p.layer.val) || 'fg';
           const layerOrder = layerName === 'bg' ? 0 : (layerName === 'mid' ? 1 : 2);
+          const splinePts = parseSplinePoints(p.spline);
+          const initX = splinePts ? splinePts[0][0] : (posV[0] || 0);
+          const initY = splinePts ? splinePts[0][1] : (posV[1] || 0);
           const obj = {
             name: a.name, tag: (p.tag && p.tag.val) || a.name, props: p,
-            x: posV[0] || 0, y: posV[1] || 0,
+            x: initX, y: initY,
             rot: (p['rot.z'] && p['rot.z'].kind === 'num') ? p['rot.z'].val : 0,
             scale: (p.scale && p.scale.kind === 'num') ? p.scale.val : 1.0,
             pivotX: pivV[0] || 0, pivotY: pivV[1] || 0,
             parent: (p.parent && p.parent.val) || null,
             layer: layerName, layerOrder, order: idx,
-            worldX: posV[0] || 0, worldY: posV[1] || 0, worldRot: 0, worldScale: 1.0,
+            worldX: initX, worldY: initY, worldRot: 0, worldScale: 1.0,
+            springX: initX, springY: initY, springRot: 0,
+            velX: 0, velY: 0, velRot: 0, springInit: false,
+            follow: (p.follow && p.follow.val) ? p.follow.val : 0,
+            splinePts,
+            splinePeriod: (p.spline_period && p.spline_period.val) ? p.spline_period.val : 5.0,
+            bank: !!(p.bank && p.bank.val === 'true'),
+            smear: !!(p.smear && p.smear.val === 'true'),
+            hist: [],
             blinkPeriod: (p.blink && p.blink.val) ? p.blink.val : 0,
             squashAmt: (p.squash && p.squash.val) ? p.squash.val : 0,
-            prevY: posV[1] || 0,
+            prevY: initY,
             sqX: 1.0, sqY: 1.0
           };
           rt2d.actors[a.name] = obj;
@@ -6247,15 +7241,20 @@ when striker hits target {
 
       function evalMotion2D(def, t) {
         if (!def || def.kind !== 'motion') return null;
-        const a = def.from.val, b = def.to.val, per = Math.max(0.05, def.period);
+        const a = def.from.val, b = def.to.val;
+        const dur = Math.max(0.05, def.period);
+        const rep = Math.max(dur, def.repeatEvery || dur);
         const easeMode = def.ease || 'smooth';
         if (def.op === '<~>') {
-          const phase = (t / per) % 1;
+          const cycleT = t % rep;
+          if (cycleT > dur) return a;
+          const phase = cycleT / dur;
           const ping = phase < 0.5 ? (phase * 2) : ((1 - phase) * 2);
-          const eased = easeMode === 'smooth' ? (0.5 - 0.5 * Math.cos((t / per) * Math.PI * 2)) : evalEasing(ping, easeMode);
+          const eased = easeMode === 'smooth' ? (0.5 - 0.5 * Math.cos(phase * Math.PI * 2)) : evalEasing(ping, easeMode);
           return a + (b - a) * eased;
         }
-        return a + (b - a) * evalEasing(Math.min(1, t / per), easeMode);
+        const localT = (def.repeatEvery && def.repeatEvery > dur) ? (t % rep) : t;
+        return a + (b - a) * evalEasing(Math.min(1, localT / dur), easeMode);
       }
 
       function spawn2DBurst(emitterName, pos) {
@@ -6342,7 +7341,7 @@ when striker hits target {
         if (!ctx2d || !runtime.ast) return;
         runtime.time += dt;
         const t = runtime.time, ast = runtime.ast;
-        ast.keyHandlers.forEach(kh => { if (runtime.keys.has(kh.key)) execStmts(kh.stmts); });
+        runtime.lastDt = dt; if (ast.tickHandlers) ast.tickHandlers.forEach(stmts => execStmts(stmts)); ast.keyHandlers.forEach(kh => { if (runtime.keys.has(kh.key)) execStmts(kh.stmts); });
         if (ast.timers) {
           ast.timers.forEach((tm, idx) => {
             runtime.timerAccums[idx] = (runtime.timerAccums[idx] || 0) + dt;
@@ -6359,18 +7358,23 @@ when striker hits target {
         });
 
         const cam = ast.camera || {};
-        rt2d.camX = evalMotion2D(cam.pan_x, t) || 0;
-        rt2d.camY = evalMotion2D(cam.pan_y, t) || 0;
-        rt2d.zoom = evalMotion2D(cam.zoom, t) || 1.0;
+        const targetZoom = evalMotion2D(cam.zoom, t) || ((cam.zoom && cam.zoom.val) || 1.0);
+        rt2d.zoom = targetZoom;
         let sxShake = 0, syShake = 0;
         if (runtime.shakeAmt > 0.05) { sxShake = (Math.random() - 0.5) * runtime.shakeAmt; syShake = (Math.random() - 0.5) * runtime.shakeAmt; runtime.shakeAmt *= Math.pow(0.03, dt); }
 
         rt2d.list.forEach(a => {
           const p = a.props;
           const oldY = a.y;
-          const mx = evalMotion2D(p.x, t); if (mx !== null) a.x = mx;
-          const my = evalMotion2D(p.y, t); if (my !== null) a.y = my;
-          const mr = evalMotion2D(p['rot.z'], t); if (mr !== null) a.rot = mr;
+          if (a.splinePts) {
+            const ev = evalCatmullRom(a.splinePts, t / Math.max(0.2, a.splinePeriod), true);
+            a.x = ev.p[0]; a.y = ev.p[1];
+            if (a.bank) a.rot = Math.atan2(ev.t[1], ev.t[0]);
+          } else {
+            const mx = evalMotion2D(p.x, t); if (mx !== null) a.x = mx;
+            const my = evalMotion2D(p.y, t); if (my !== null) a.y = my;
+            const mr = evalMotion2D(p['rot.z'], t); if (mr !== null) a.rot = mr;
+          }
           const ms = evalMotion2D(p.scale, t); if (ms !== null) a.scale = ms;
           if (a.squashAmt > 0) {
             const vy = (a.y - oldY) / Math.max(0.004, dt);
@@ -6382,17 +7386,53 @@ when striker hits target {
           }
         });
 
+        const computedSet = new Set();
         const computeWorld = (a) => {
-          if (!a.parent || !rt2d.actors[a.parent]) { a.worldX = a.x; a.worldY = a.y; a.worldRot = a.rot; a.worldScale = a.scale; return; }
-          const par = rt2d.actors[a.parent];
-          computeWorld(par);
-          const c = Math.cos(par.worldRot), s = Math.sin(par.worldRot);
-          a.worldX = par.worldX + (a.x * c - a.y * s) * par.worldScale;
-          a.worldY = par.worldY + (a.x * s + a.y * c) * par.worldScale;
-          a.worldRot = par.worldRot + a.rot;
-          a.worldScale = par.worldScale * a.scale;
+          if (computedSet.has(a.name)) return;
+          computedSet.add(a.name);
+          let tx = a.x, ty = a.y, trot = a.rot, tscale = a.scale;
+          if (a.parent && rt2d.actors[a.parent]) {
+            const par = rt2d.actors[a.parent];
+            computeWorld(par);
+            const c = Math.cos(par.worldRot), s = Math.sin(par.worldRot);
+            tx = par.worldX + (a.x * c - a.y * s) * par.worldScale;
+            ty = par.worldY + (a.x * s + a.y * c) * par.worldScale;
+            trot = par.worldRot + a.rot;
+            tscale = par.worldScale * a.scale;
+          }
+          if (a.follow > 0) {
+            if (!a.springInit) {
+              a.springX = tx; a.springY = ty; a.springRot = trot; a.springInit = true;
+            } else {
+              const stiff = 65 + a.follow * 240;
+              const damp = 9 + a.follow * 16;
+              const ax = (tx - a.springX) * stiff - a.velX * damp;
+              const ay = (ty - a.springY) * stiff - a.velY * damp;
+              a.velX += ax * dt; a.velY += ay * dt;
+              a.springX += a.velX * dt; a.springY += a.velY * dt;
+              const lagRot = Math.max(-0.55, Math.min(0.55, (a.velY * 0.0022 - a.velX * 0.0008)));
+              const ar = ((trot + lagRot) - a.springRot) * stiff - a.velRot * damp;
+              a.velRot += ar * dt; a.springRot += a.velRot * dt;
+            }
+            a.worldX = a.springX; a.worldY = a.springY; a.worldRot = a.springRot; a.worldScale = tscale;
+          } else {
+            a.worldX = tx; a.worldY = ty; a.worldRot = trot; a.worldScale = tscale;
+          }
+          if (a.smear) {
+            a.hist.unshift({ x: a.worldX, y: a.worldY, rot: a.worldRot, scale: a.worldScale, sqX: a.sqX, sqY: a.sqY });
+            if (a.hist.length > 3) a.hist.pop();
+          }
         };
         rt2d.list.forEach(computeWorld);
+
+        if (cam.track && cam.track.val && rt2d.actors[cam.track.val]) {
+          const tr = rt2d.actors[cam.track.val];
+          rt2d.camX += (tr.worldX * 0.42 - rt2d.camX) * Math.min(1, dt * 4.5);
+          rt2d.camY += ((tr.worldY - 25) * 0.25 - rt2d.camY) * Math.min(1, dt * 4.5);
+        } else {
+          rt2d.camX = evalMotion2D(cam.pan_x, t) || 0;
+          rt2d.camY = evalMotion2D(cam.pan_y, t) || 0;
+        }
 
         const cw = canvas2d.width, ch = canvas2d.height;
         const unit = Math.min(cw / 720, ch / 405);
@@ -6432,22 +7472,82 @@ when striker hits target {
           ctx2d.restore();
         }
 
+        const blurBg = !!(cam.blur_bg && cam.blur_bg.val === 'true');
         rt2d.list.forEach(a => {
           const parMul = a.layer === 'bg' ? 0.3 : (a.layer === 'mid' ? 0.65 : 1.0);
           const p = a.props;
           const isBlink = a.blinkPeriod > 0 && ((t % a.blinkPeriod) > (a.blinkPeriod - 0.14));
-          ctx2d.save();
-          ctx2d.translate(cw * 0.5 + (a.worldX - rt2d.camX * parMul + sxShake) * unit * rt2d.zoom, ch * 0.52 + (a.worldY - rt2d.camY * parMul + syShake) * unit * rt2d.zoom);
-          ctx2d.scale(unit * rt2d.zoom * a.worldScale * a.sqX, unit * rt2d.zoom * a.worldScale * a.sqY);
-          if (p.shadow && p.shadow.val === 'true') { ctx2d.shadowColor = 'rgba(15,23,42,0.28)'; ctx2d.shadowBlur = 10 * unit; ctx2d.shadowOffsetY = 5 * unit; }
-          ctx2d.translate(a.pivotX, a.pivotY); ctx2d.rotate(a.worldRot); ctx2d.translate(-a.pivotX, -a.pivotY);
-          if (p.opacity && p.opacity.val !== undefined) ctx2d.globalAlpha = p.opacity.val;
           let fillStyle = '#e2e8f0';
           if (p.color && p.color.kind === 'motion') { const g = ctx2d.createLinearGradient(0, -45, 0, 45); g.addColorStop(0, p.color.from.val); g.addColorStop(1, p.color.to.val); fillStyle = g; }
           else if (p.color && p.color.val) fillStyle = p.color.val;
+
+          // v5.7 Velocity Smear Echoes for snappy action!
+          if (a.smear && a.hist.length > 1) {
+            for (let hi = a.hist.length - 1; hi >= 1; hi--) {
+              const h = a.hist[hi];
+              const speedDist = Math.hypot(a.worldX - h.x, a.worldY - h.y);
+              if (speedDist < 2.0) continue;
+              ctx2d.save();
+              ctx2d.globalAlpha = (hi === 1 ? 0.24 : 0.11) * ((p.opacity && p.opacity.val !== undefined) ? p.opacity.val : 1.0);
+              ctx2d.translate(cw * 0.5 + (h.x - rt2d.camX * parMul + sxShake) * unit * rt2d.zoom, ch * 0.52 + (h.y - rt2d.camY * parMul + syShake) * unit * rt2d.zoom);
+              ctx2d.scale(unit * rt2d.zoom * h.scale * h.sqX, unit * rt2d.zoom * h.scale * h.sqY);
+              ctx2d.translate(a.pivotX, a.pivotY); ctx2d.rotate(h.rot); ctx2d.translate(-a.pivotX, -a.pivotY);
+              draw2DShape(ctx2d, p.shape, fillStyle, null, 0, isBlink);
+              ctx2d.restore();
+            }
+          }
+
+          ctx2d.save();
+          if (blurBg && a.layer === 'bg' && typeof ctx2d.filter === 'string') {
+            ctx2d.filter = 'blur(2.4px)';
+          }
+          ctx2d.translate(cw * 0.5 + (a.worldX - rt2d.camX * parMul + sxShake) * unit * rt2d.zoom, ch * 0.52 + (a.worldY - rt2d.camY * parMul + syShake) * unit * rt2d.zoom);
+          ctx2d.scale(unit * rt2d.zoom * a.worldScale * a.sqX, unit * rt2d.zoom * a.worldScale * a.sqY);
+          if (p.glow && p.glow.val > 0) {
+            ctx2d.shadowColor = (typeof fillStyle === 'string') ? fillStyle : ((p.color && p.color.from && p.color.from.val) || '#fde047');
+            ctx2d.shadowBlur = p.glow.val * unit;
+          } else if (p.shadow && p.shadow.val === 'true') {
+            ctx2d.shadowColor = 'rgba(15,23,42,0.34)'; ctx2d.shadowBlur = 11 * unit; ctx2d.shadowOffsetY = 5 * unit;
+          }
+          ctx2d.translate(a.pivotX, a.pivotY); ctx2d.rotate(a.worldRot); ctx2d.translate(-a.pivotX, -a.pivotY);
+          if (p.opacity && p.opacity.val !== undefined) ctx2d.globalAlpha = p.opacity.val;
+
+          // v5.7 Directional 2D Rim Highlight Pass (anime edge light!)
+          if (p.rim && p.rim.val) {
+            ctx2d.save();
+            ctx2d.translate(2.4, -2.4);
+            ctx2d.globalAlpha *= 0.72;
+            draw2DShape(ctx2d, p.shape, p.rim.val, p.rim.val, 1.5, isBlink);
+            ctx2d.restore();
+          }
+
           draw2DShape(ctx2d, p.shape, fillStyle, p.stroke && p.stroke.val, p.stroke_w && p.stroke_w.val, isBlink);
           ctx2d.restore();
         });
+
+        // v5.7 2D Atmospheric Lighting & Radial Key Light Pass
+        if (st.ambient_tint && st.ambient_tint.val) {
+          ctx2d.save();
+          ctx2d.globalAlpha = (st.ambient_alpha && st.ambient_alpha.val !== undefined) ? st.ambient_alpha.val : 0.22;
+          ctx2d.fillStyle = st.ambient_tint.val;
+          ctx2d.fillRect(0, 0, cw, ch);
+          ctx2d.restore();
+        }
+        if (st.light_pos && st.light_pos.kind === 'vec') {
+          const lx = cw * 0.5 + (st.light_pos.vals[0].val - rt2d.camX * 0.3) * unit * rt2d.zoom;
+          const ly = ch * 0.52 + (st.light_pos.vals[1].val - rt2d.camY * 0.3) * unit * rt2d.zoom;
+          const lc = (st.light_color && st.light_color.val) || '#fde68a';
+          ctx2d.save();
+          ctx2d.globalCompositeOperation = 'screen';
+          ctx2d.globalAlpha = 0.26;
+          const lg = ctx2d.createRadialGradient(lx, ly, 12 * unit, lx, ly, 360 * unit);
+          lg.addColorStop(0, lc);
+          lg.addColorStop(0.45, lc);
+          lg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx2d.fillStyle = lg;
+          ctx2d.fillRect(0, 0, cw, ch);
+          ctx2d.restore();
+        }
 
         for (let i = rt2d.particles.length - 1; i >= 0; i--) {
           const pt = rt2d.particles[i]; pt.age += dt;
@@ -6551,7 +7651,18 @@ when striker hits target {
           case 'cone': return new THREE.ConeGeometry(a[0] || 0.6, a[1] || 1.5, 20);
           case 'torus': return new THREE.TorusGeometry(a[0] || 0.8, a[1] || 0.2, 16, 40);
           case 'octahedron': return new THREE.OctahedronGeometry(a[0] || 0.7, 0);
-          case 'capsule': return new THREE.CylinderGeometry(a[0] || 0.45, a[0] || 0.45, (a[1] || 1.0) + (a[0] || 0.45), 16);
+          case 'capsule': {
+            const cr = a[0] || 0.45, ch = a[1] || 1.0, pts = [];
+            for (let i = 0; i <= 8; i++) {
+              const ang = -Math.PI * 0.5 + (i / 8) * Math.PI * 0.5;
+              pts.push(new THREE.Vector2(Math.cos(ang) * cr, -ch * 0.5 + Math.sin(ang) * cr));
+            }
+            for (let i = 0; i <= 8; i++) {
+              const ang = (i / 8) * Math.PI * 0.5;
+              pts.push(new THREE.Vector2(Math.cos(ang) * cr, ch * 0.5 + Math.sin(ang) * cr));
+            }
+            return new THREE.LatheGeometry(pts, 18);
+          }
           case 'bevel_box': {
             const w = a[0] || 1, h = a[1] || 1, d = a[2] || 1;
             const b = Math.min(w, h, d) * 0.09;
@@ -7278,6 +8389,8 @@ when striker hits target {
         postMat.uniforms.u_dof.value = (postDef.dof && postDef.dof.val !== undefined) ? postDef.dof.val : 0.0;
         postMat.uniforms.u_focus.value = (postDef.focus && postDef.focus.val !== undefined) ? postDef.focus.val : 16.0;
         postMat.uniforms.u_flare.value = (postDef.flare && postDef.flare.val !== undefined) ? postDef.flare.val : 0.4;
+        const gradeMap = { cinema: 1.0, anime: 2.0, noir: 3.0, golden: 4.0 };
+        postMat.uniforms.u_grade.value = (postDef.grade && gradeMap[postDef.grade.val]) ? gradeMap[postDef.grade.val] : 0.0;
         const vigEl = document.getElementById('vignetteOverlay');
         if (vigEl) vigEl.style.opacity = '0';
         runtime.timerAccums = (ast.timers || []).map(() => 0);
@@ -7734,6 +8847,14 @@ when striker hits target {
             contactShadow,
             trail: trailObj
           };
+          actorObj.splinePts = parseSplinePoints(p.spline);
+          actorObj.splinePeriod = (p.spline_period && p.spline_period.val) ? p.spline_period.val : 7.0;
+          actorObj.bank = !!(p.bank && p.bank.val === 'true');
+          actorObj.parentName = (p.parent && p.parent.val) || null;
+          actorObj.follow = (p.follow && p.follow.val) ? p.follow.val : 0;
+          actorObj.localOff = posV.slice();
+          actorObj.springVel = new THREE.Vector3();
+          actorObj.springInit = false;
           runtime.actors[a.name] = actorObj;
           runtime.actorList.push(actorObj);
         });
@@ -7977,23 +9098,51 @@ when striker hits target {
               });
             }
           } else if (s.cmd === 'assign') {
+            let rhsVal = (typeof s.rhs === 'number') ? s.rhs : 0;
+            if (s.rhs && typeof s.rhs === 'object' && s.rhs.kind === 'expr' && s.rhs.exprStr) {
+              try {
+                const scope = Object.assign({
+                  t: runtime.time || 0, dt: runtime.lastDt || 0.016,
+                  sin: Math.sin, cos: Math.cos, abs: Math.abs, sqrt: Math.sqrt,
+                  min: Math.min, max: Math.max, floor: Math.floor, ceil: Math.ceil, round: Math.round, pow: Math.pow,
+                  lerp: (a, b, u) => a + (b - a) * u,
+                  clamp: (v, lo, hi) => Math.max(lo, Math.min(hi, v))
+                }, runtime.vars);
+                const keys = Object.keys(scope).filter(k => /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(k));
+                const vals = keys.map(k => scope[k]);
+                rhsVal = Number(new Function(...keys, `return (${s.rhs.exprStr});`)(...vals)) || 0;
+              } catch (_) { rhsVal = 0; }
+            }
             if (s.lhs.includes('.')) {
               const [aname, prop] = s.lhs.split('.');
-              const act = ctx[aname] || runtime.actors[aname];
-              if (act) {
-                const mapV = { vx: 'x', vy: 'y', vz: 'z' };
-                if (mapV[prop]) {
-                  const ax = mapV[prop];
-                  if (s.op === '=') act.vel[ax] = s.rhs;
-                  else if (s.op === '+=') act.vel[ax] += s.rhs;
-                  else if (s.op === '-=') act.vel[ax] -= s.rhs;
+              if (rt2d.active && rt2d.actors[aname]) {
+                const a2 = rt2d.actors[aname];
+                const applyOp = (cur) => s.op === '=' ? rhsVal : (s.op === '+=' ? cur + rhsVal : (s.op === '-=' ? cur - rhsVal : cur * rhsVal));
+                if (prop === 'x') a2.x = applyOp(a2.x);
+                else if (prop === 'y') a2.y = applyOp(a2.y);
+                else if (prop === 'rot_z' || prop === 'rot') a2.rot = applyOp(a2.rot);
+                else if (prop === 'scale') a2.scale = applyOp(a2.scale);
+              } else {
+                const act = ctx[aname] || runtime.actors[aname];
+                if (act) {
+                  const applyOp = (cur) => s.op === '=' ? rhsVal : (s.op === '+=' ? cur + rhsVal : (s.op === '-=' ? cur - rhsVal : cur * rhsVal));
+                  const mapV = { vx: 'x', vy: 'y', vz: 'z' };
+                  if (mapV[prop]) act.vel[mapV[prop]] = applyOp(act.vel[mapV[prop]]);
+                  else if (prop === 'x') act.mesh.position.x = applyOp(act.mesh.position.x);
+                  else if (prop === 'y') act.mesh.position.y = applyOp(act.mesh.position.y);
+                  else if (prop === 'z') act.mesh.position.z = applyOp(act.mesh.position.z);
+                  else if (prop === 'rot_x') act.mesh.rotation.x = applyOp(act.mesh.rotation.x);
+                  else if (prop === 'rot_y') act.mesh.rotation.y = applyOp(act.mesh.rotation.y);
+                  else if (prop === 'rot_z') act.mesh.rotation.z = applyOp(act.mesh.rotation.z);
+                  else if (prop === 'scale') { const sc = applyOp(act.mesh.scale.x); act.mesh.scale.setScalar(Math.max(0.05, sc)); }
                 }
               }
             } else {
-              const cur = runtime.vars[s.lhs] || 0;
-              if (s.op === '=') runtime.vars[s.lhs] = s.rhs;
-              else if (s.op === '+=') runtime.vars[s.lhs] = cur + s.rhs;
-              else if (s.op === '-=') runtime.vars[s.lhs] = cur - s.rhs;
+              const cur = Number(runtime.vars[s.lhs] || 0);
+              if (s.op === '=') runtime.vars[s.lhs] = rhsVal;
+              else if (s.op === '+=') runtime.vars[s.lhs] = cur + rhsVal;
+              else if (s.op === '-=') runtime.vars[s.lhs] = cur - rhsVal;
+              else if (s.op === '*=') runtime.vars[s.lhs] = cur * rhsVal;
               updateHudVars();
             }
           }
@@ -8008,7 +9157,7 @@ when striker hits target {
           const ast = new AlvinParser(tokens).parseProgram();
           const ms = (performance.now() - t0).toFixed(2);
           document.getElementById('statCompileMs').textContent = `${ms}ms`;
-          document.getElementById('compileStatus').textContent = `Compiled (${tokens.length} tokens)`;
+          document.getElementById('compileStatus').textContent = window._alvinDevMode ? `Compiled (${tokens.length} tokens)` : 'Running';
           document.getElementById('compileStatus').className = 'font-mono-code text-[11px] text-emerald-400';
           document.getElementById('viewAst').textContent = JSON.stringify(ast, null, 2);
 
@@ -8020,9 +9169,10 @@ when striker hits target {
           const ratio = Math.max(4, Math.round(estJavaPy / alvLines));
           const badge = document.getElementById('codeRatioBadge');
           if (badge) badge.textContent = `~${ratio}x vs Java/Py`;
-          logConsole(`[Alvin v5.6.1 Cinema 2D+3D] Compiled in ${ms}ms -> ${ast.actors.length} actors, ${Object.keys(ast.shaders).length} shaders, ${Object.keys(ast.meshes).length} meshes, ${Object.keys(ast.fns).length} fns (~${ratio}x shorter than Java/Python).`, 'text-emerald-400');
+          logConsole(`[Alvin v5.7 Cinema Motion] Compiled in ${ms}ms -> ${ast.actors.length} actors, ${Object.keys(ast.shaders).length} shaders, ${Object.keys(ast.meshes).length} meshes, ${Object.keys(ast.fns).length} fns (~${ratio}x shorter than Java/Python).`, 'text-emerald-400');
         } catch (err) {
           document.getElementById('compileStatus').textContent = 'Syntax Error';
+          const cpErr = document.getElementById('consolePanel'); if (cpErr) cpErr.classList.remove('hidden');
           document.getElementById('compileStatus').className = 'font-mono-code text-[11px] text-rose-400';
           logConsole(`[Compile Error] ${err.message}`, 'text-rose-400');
         }
@@ -8053,6 +9203,10 @@ when striker hits target {
           runtime.oceanMesh.material.uniforms.u_time.value = t;
         }
 
+        runtime.lastDt = dt;
+        if (runtime.ast.tickHandlers) {
+          runtime.ast.tickHandlers.forEach(stmts => execStmts(stmts));
+        }
         // 2. Keyboard Handlers
         runtime.ast.keyHandlers.forEach(kh => {
           if (runtime.keys.has(kh.key)) execStmts(kh.stmts);
@@ -8087,10 +9241,40 @@ when striker hits target {
           });
         });
 
-        // 4. Update Actors (Physics + v2.0 AI Chase/Flee/Patrol + Temporal Operators)
+        // 4. Update Actors (v5.7 Splines + Spring Follow + Physics + AI + Temporal Operators)
         runtime.actorList.forEach(act => {
           const p = act.props;
           const m = act.mesh;
+
+          if (act.splinePts) {
+            const ev = evalCatmullRom(act.splinePts, t / Math.max(0.2, act.splinePeriod), true);
+            m.position.set(ev.p[0], ev.p[1], ev.p[2] || 0);
+            if (act.bank) {
+              const yaw = Math.atan2(ev.t[0], ev.t[2] || 1e-4);
+              m.rotation.y = yaw;
+              m.rotation.z = Math.max(-0.45, Math.min(0.45, -ev.t[0] * 0.035));
+            }
+          } else if (act.parentName && runtime.actors[act.parentName]) {
+            const par = runtime.actors[act.parentName].mesh;
+            const off = new THREE.Vector3(act.localOff[0] || 0, act.localOff[1] || 0, act.localOff[2] || 0);
+            off.applyEuler(par.rotation);
+            const tgtPos = par.position.clone().add(off);
+            if (act.follow > 0) {
+              if (!act.springInit) { m.position.copy(tgtPos); m.rotation.copy(par.rotation); act.springInit = true; }
+              else {
+                const stiff = 45 + act.follow * 160;
+                const damp = 7 + act.follow * 12;
+                const force = tgtPos.sub(m.position).multiplyScalar(stiff).addScaledVector(act.springVel, -damp);
+                act.springVel.addScaledVector(force, dt);
+                m.position.addScaledVector(act.springVel, dt);
+                m.rotation.y += (par.rotation.y - m.rotation.y) * Math.min(1, dt * (6 + act.follow * 18));
+                m.rotation.z += (par.rotation.z - m.rotation.z) * Math.min(1, dt * (6 + act.follow * 18));
+              }
+            } else {
+              m.position.copy(tgtPos);
+              m.rotation.copy(par.rotation);
+            }
+          }
 
           // v2.0 Declarative AI Behaviors!
           if (act.ai) {
@@ -8253,16 +9437,22 @@ when striker hits target {
           ['x', 'y', 'z', 'rot.x', 'rot.y', 'rot.z', 'scale'].forEach(prop => {
             const def = p[prop];
             if (!def || def.kind !== 'motion') return;
-            const a = def.from.val, b = def.to.val, per = Math.max(0.05, def.period);
+            const a = def.from.val, b = def.to.val;
+            const dur = Math.max(0.05, def.period);
+            const rep = Math.max(dur, def.repeatEvery || dur);
             const easeMode = def.ease || 'smooth';
             let val = a;
             if (def.op === '<~>') {
-              const phase = (t / per) % 1;
-              const ping = phase < 0.5 ? (phase * 2) : ((1 - phase) * 2);
-              const eased = easeMode === 'smooth' ? (0.5 - 0.5 * Math.cos((t / per) * Math.PI * 2)) : evalEasing(ping, easeMode);
-              val = a + (b - a) * eased;
-            } else if (def.op === '~>') {
-              const u = Math.min(1, t / per);
+              const cycleT = t % rep;
+              if (cycleT <= dur) {
+                const phase = cycleT / dur;
+                const ping = phase < 0.5 ? (phase * 2) : ((1 - phase) * 2);
+                const eased = easeMode === 'smooth' ? (0.5 - 0.5 * Math.cos(phase * Math.PI * 2)) : evalEasing(ping, easeMode);
+                val = a + (b - a) * eased;
+              }
+            } else if (def.op === '~>' || def.op === '->') {
+              const localT = (def.repeatEvery && def.repeatEvery > dur) ? (t % rep) : t;
+              const u = Math.min(1, localT / dur);
               val = a + (b - a) * evalEasing(u, easeMode);
             }
             if (prop === 'x') m.position.x = val;
@@ -8413,6 +9603,7 @@ when striker hits target {
           rtMat.uniforms.u_skyHor.value.set(skyHor);
           rtMat.uniforms.u_oceanCol.value.set((st.ocean && st.ocean.val) || '#053863');
           rtMat.uniforms.u_hasOcean.value = st.ocean ? 1.0 : 0.0;
+          rtMat.uniforms.u_foam.value = (st.foam && st.foam.val === 'true') ? 1.0 : 0.0;
           rtMat.uniforms.u_smooth.value = (st.smooth && st.smooth.val !== undefined) ? st.smooth.val : 0.35;
           rtMat.uniforms.u_sunDir.value.copy(runtime.sunDir);
 
@@ -8683,7 +9874,56 @@ when striker hits target {
       window.addEventListener('load', () => {
         if (window.lucide) window.lucide.createIcons();
         resize();
-        editorEl.value = ALVIN_EXAMPLES.frog_pro_v56;
+        window._alvinDevMode = false;
+        const btnDev = document.getElementById('btnDevMode');
+        if (btnDev) {
+          btnDev.addEventListener('click', () => {
+            window._alvinDevMode = !window._alvinDevMode;
+            const on = window._alvinDevMode;
+            const lbl = document.getElementById('lblDevMode');
+            if (lbl) lbl.textContent = on ? 'Dev: ON' : 'Dev: OFF';
+            btnDev.className = on
+              ? 'flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-indigo-500/25 hover:bg-indigo-500/35 border border-indigo-400/40 text-indigo-200 transition'
+              : 'flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition';
+            const tabAst = document.getElementById('tabAst');
+            const cp = document.getElementById('consolePanel');
+            const stats = document.getElementById('devStatsRow');
+            const badge = document.getElementById('codeRatioBadge');
+            if (tabAst) tabAst.classList.toggle('hidden', !on);
+            if (cp) cp.classList.toggle('hidden', !on);
+            if (stats) { stats.classList.toggle('hidden', !on); stats.classList.toggle('flex', on); }
+            if (badge) badge.classList.toggle('hidden', !on);
+            if (!on && typeof switchTab === 'function') switchTab('Editor');
+          });
+        }
+        const btnShare = document.getElementById('btnShareLink');
+        if (btnShare) {
+          btnShare.addEventListener('click', () => {
+            try {
+              const encoded = btoa(unescape(encodeURIComponent(editorEl.value)));
+              const shareUrl = `${location.origin}${location.pathname}#code=${encoded}`;
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shareUrl).catch(() => {});
+              } else {
+                const ta = document.createElement('textarea');
+                ta.value = shareUrl; document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); } catch (_) {}
+                document.body.removeChild(ta);
+              }
+              const lbl = document.getElementById('lblShareLink');
+              if (lbl) { lbl.textContent = 'Copied!'; setTimeout(() => { lbl.textContent = 'Share'; }, 1800); }
+              logConsole('[Alvin v5.7] Copied shareable script URL to clipboard!', 'text-cyan-300');
+            } catch (e) { logConsole('[Share Error] ' + e.message, 'text-rose-400'); }
+          });
+        }
+        let loadedFromHash = false;
+        try {
+          if (location.hash && location.hash.startsWith('#code=')) {
+            editorEl.value = decodeURIComponent(escape(atob(location.hash.slice(6))));
+            loadedFromHash = true;
+          }
+        } catch (_) {}
+        if (!loadedFromHash) editorEl.value = ALVIN_EXAMPLES.v57_hoops_1v1_3d;
         syncLineNumbers();
         compileAndRun();
         requestAnimationFrame(animate);
