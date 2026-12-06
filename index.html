@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alvin (.alv v5.7 Prototype) — Spring Physics, Splines, 2D Rim Lighting &amp; 3D Foam/Grading</title>
+  <title>Alvin (.alv v5.8 Director) — Spring Physics, Splines, 2D Rim Lighting &amp; 3D Foam/Grading</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -50,7 +50,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-none">Alvin Lang Studio</h1>
-            <span class="px-1.5 py-0.5 rounded bg-gradient-to-r from-emerald-400/35 via-pink-400/35 to-cyan-400/35 border border-emerald-300/65 font-mono-code text-[10px] font-bold text-emerald-100">.alv v5.7 PROTOTYPE</span>
+            <span class="px-1.5 py-0.5 rounded bg-gradient-to-r from-emerald-400/35 via-pink-400/35 to-cyan-400/35 border border-emerald-300/65 font-mono-code text-[10px] font-bold text-emerald-100">.alv v5.8 DIRECTOR</span>
           </div>
           <p class="text-[11px] text-slate-400 mt-0.5 hidden sm:block">2D SVG Paths &amp; Squash-Stretch &bull; Water Shimmer &bull; 3D Temporal Motion Blur &bull; AO Weathering &bull; Live GPU Raytracer</p>
         </div>
@@ -60,6 +60,11 @@
       <div class="flex items-center gap-1.5 flex-wrap">
         <span class="text-[11px] text-slate-400 hidden md:inline mr-1">Program:</span>
         <select id="exampleSelect" class="bg-[#131926] border border-white/12 rounded-lg px-2.5 py-1.5 text-xs font-mono-code text-cyan-200 outline-none focus:border-cyan-400">
+          <option value="v58_physics_lab_3d">v58_physics_lab_3d.alv (v5.8 3D PHYSICS — Rigid-Body Collisions, Magnus Curveball &amp; Verlet Cloth!)</option>
+          <option value="v58_photo_puppet_2d">v58_photo_puppet_2d.alv (v5.8 PHOTO/PUPPET — Textured Mesh IK, Sprite Swaps &amp; Live Lip-Sync!)</option>
+          <option value="v58_sitcom_couch_2d">v58_sitcom_couch_2d.alv (v5.8 TV CARTOON — 12fps On-Twos, Mouth Visemes, Deadpan Lids &amp; Comedy SFX!)</option>
+          <option value="v58_studio_explainer_2d">v58_studio_explainer_2d.alv (v5.8 2D STUDIO — Camera Cuts, Animated Text, 2-Bone IK &amp; Film Finish!)</option>
+          <option value="v58_pixar_bot_3d">v58_pixar_bot_3d.alv (v5.8 3D DIRECTOR — Lathe Robot, Auto-Blink, look_at &amp; Multi-Shot Cuts!)</option>
           <option value="v57_hoops_1v1_3d">v57_hoops_1v1_3d.alv (v5.7 PLAYABLE 3D 1v1 Streetball — Capsules, Prefabs, Headbands &amp; on tick!)</option>
           <option value="v57_procedural_city_code">v57_procedural_city_code.alv (v5.7 PRO CODING — Parameterized fn Prefabs, Arrays, Indexing &amp; on tick!)</option>
           <option value="v57_sailing_voyage_3d">v57_sailing_voyage_3d.alv (v5.7 PRO 3D Ocean Voyage — Raytraced Ship, Wake Foam, Spline Birds &amp; Cinema Grade!)</option>
@@ -145,6 +150,16 @@
     </div>
   </header>
 
+<!-- ALVIN v5.8 DETERMINISTIC PROMPT-TO-ALV BAR (Zero AI at Runtime) -->
+<div id="alvinPromptBar" class="w-full border-b border-white/10 bg-[#0f1524]/95 px-4 py-2 flex flex-wrap items-center gap-2 z-20">
+  <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-400 shrink-0">Prompt &rarr; .alv</span>
+  <input id="alvinPromptInput" type="text" placeholder="Describe a scene (e.g. '3D skyscraper collapsing in a storm' or '2D cartoon car race')..."
+    class="flex-1 min-w-[220px] bg-[#131926] border border-white/15 focus:border-amber-400/70 rounded-lg px-3 py-1.5 text-xs text-slate-100 placeholder-slate-400 outline-none" />
+  <button id="btnBuildPrompt" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition shrink-0 cursor-pointer">Build &amp; Run</button>
+  <button id="btnCopyAiPrompt" type="button" title="Copy prompt + Alvin v5.8 syntax spec for Claude, Gemini, or ChatGPT" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/10 text-slate-200 text-xs transition shrink-0 cursor-pointer">Copy for AI</button>
+</div>
+
+
   <!-- Main IDE Split Workspace -->
   <main class="flex-1 max-w-[1680px] w-full mx-auto px-3 sm:px-5 py-3 grid grid-cols-1 lg:grid-cols-12 gap-3 min-h-0">
 
@@ -161,7 +176,7 @@
               Compiler AST
             </button>
             <button id="tabDocs" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-400 hover:text-white transition">
-              Alvin v5.7 Syntax
+              Alvin v5.8 Syntax
             </button>
           </div>
           <div class="flex items-center gap-2">
@@ -319,6 +334,400 @@
       // 1. SIX COMPLETE ALVIN (.alv) SHOWCASE PROGRAMS (INCLUDING v2.0 FLAGSHIP)
       // =========================================================================
       const ALVIN_EXAMPLES = {
+        v58_physics_lab_3d: `// v58_physics_lab_3d.alv — Alvin v5.8 3D PHYSICS ENGINE!
+// Rigid-Body Impulse Collisions (physics: rigid) + 4x Sub-Stepping + Magnus Spin Curveball + Live 3D Verlet Cloth!
+stage {
+  sky: #0f172a -> #1e3a5f
+  ground: #1e293b
+  gravity: -20
+  grade: "cinema"
+}
+
+camera { pos: (0, 6.5, 16.5); look: (0, 2.2, 0) }
+light { dir: (1, 2, 1.5); color: #fff7ed; intensity: 1.4 }
+
+// Live 3D Verlet Cloth Banner billowing in wind & reacting to flying rigid blocks!
+actor banner_pole { shape: cylinder(0.12, 6.2); pos: (-5.8, 3.1, -2.5); color: #cbd5e1; metal: 0.7 }
+actor wind_banner { shape: verlet_cloth(4.4, 2.5); pos: (-3.5, 4.6, -2.5); color: #ef4444; wind: 11.5 }
+
+// Stacked Pyramid of 6 Rigid-Body 3D Crates (mass, restitution, friction, real 3D torque & actor-to-actor collisions!)
+actor blk_b1 { shape: box(1.5, 1.5, 1.5); pos: (-1.7, 0.76, -1.5); color: #f59e0b; physics: rigid; mass: 2.0; restitution: 0.42; friction: 0.84 }
+actor blk_b2 { shape: box(1.5, 1.5, 1.5); pos: (0.0, 0.76, -1.5); color: #fb923c; physics: rigid; mass: 2.0; restitution: 0.42; friction: 0.84 }
+actor blk_b3 { shape: box(1.5, 1.5, 1.5); pos: (1.7, 0.76, -1.5); color: #f59e0b; physics: rigid; mass: 2.0; restitution: 0.42; friction: 0.84 }
+actor blk_m1 { shape: box(1.4, 1.4, 1.4); pos: (-0.85, 2.25, -1.5); color: #38bdf8; physics: rigid; mass: 1.6; restitution: 0.48; friction: 0.84 }
+actor blk_m2 { shape: box(1.4, 1.4, 1.4); pos: (0.85, 2.25, -1.5); color: #0ea5e9; physics: rigid; mass: 1.6; restitution: 0.48; friction: 0.84 }
+actor blk_top { shape: box(1.3, 1.3, 1.3); pos: (0.0, 3.65, -1.5); color: #a855f7; physics: rigid; mass: 1.3; restitution: 0.55; friction: 0.82 }
+
+// High-Spin Magnus Curveball smashing through the Rigid-Body Pyramid!
+actor curveball {
+  shape: sphere(0.55)
+  pos: (-3.2, 2.4, 11.5)
+  color: #f8fafc
+  trail: #38bdf8
+  physics: rigid
+  mass: 3.6
+  restitution: 0.65
+  vel: (4.8, 2.8, -19.5)
+  spin: (0, 28, -10)
+  magnus: 0.024
+  drag: 0.015
+}
+
+sound sfx_smash { wave: kick; freq: 115; dur: 0.35s }
+sound sfx_whoosh { wave: pluck; freq: 440; dur: 0.25s }
+
+timeline 7.5s loop {
+  at 0.0s { play sfx_whoosh; cam_cut (0, 6.2, 16.5) }
+  at 0.75s { play sfx_smash; cam_cut (7.5, 5.2, 11.5) }
+  at 4.2s { cam_cut (-6.5, 6.8, 13.0) }
+  at 7.4s { reset_scene }
+}
+`,
+        v58_photo_puppet_2d: `// v58_photo_puppet_2d.alv — Alvin v5.8 PHOTO & PUPPET ENGINE!
+// Textured 2D Mesh-Skinned IK Arm (texture: "olive_sleeve") + swap_sprite + Live Audio lip_sync + Locked Background!
+stage {
+  mode: "2d"
+  sky: #334155 -> #1e293b
+  ground: #475569 -> #334155
+  step_fps: 24
+  vignette: 0.14
+}
+
+camera { zoom: 1.0 }
+
+// 100% Locked Van Interior & Window Backdrop (Zero Stretching!)
+actor win_frame { shape: rounded_rect(340, 175, 16); pos: (118, -42); color: #7dd3fc; stroke: #0f172a; stroke_w: 10; layer: bg }
+actor bk_building { shape: rounded_rect(130, 88, 6); pos: (178, -6); color: #9a3412; stroke: #1c1917; stroke_w: 3; layer: bg }
+actor bk_sign { shape: circle(28); pos: (178, -22); color: #fde047; stroke: #dc2626; stroke_w: 5; layer: bg }
+actor seat_back { shape: rounded_rect(145, 225, 28); pos: (-115, 25); color: #3f3f46; stroke: #18181b; stroke_w: 4; layer: bg }
+
+// Hierarchical Puppet Rig: Torso -> Head (Lip-Sync + Blink + Nod) + Textured Mesh-Skinned IK Arm!
+actor hero_torso { shape: rounded_rect(128, 155, 32); pos: (-98, 92); color: #524b30; stroke: #1c1917; stroke_w: 4; cel_shadow: true; layer: mid }
+actor hero_collar { shape: triangle(46, 36); parent: hero_torso; pos: (10, -68); color: #78714a; stroke: #1c1917; stroke_w: 3; layer: mid }
+actor hero_head { shape: ellipse(42, 48); parent: hero_torso; pos: (6, -118); color: #e7b89c; stroke: #1c1917; stroke_w: 4; cel_shadow: true; lip_nod: 3.5; layer: fg }
+actor hero_hair { shape: ellipse(44, 20); parent: hero_head; pos: (-2, -36); color: #3f2a1d; stroke: #1c1917; stroke_w: 3; layer: fg }
+actor hero_eye_l { shape: cartoon_eye(9, 10); parent: hero_head; pos: (-11, -8); lids: 0.18; brows: "neutral"; blink: 2.6; stroke: #1c1917; layer: fg }
+actor hero_eye_r { shape: cartoon_eye(9, 10); parent: hero_head; pos: (15, -8); lids: 0.18; brows: "neutral"; blink: 2.6; stroke: #1c1917; layer: fg }
+actor hero_mouth { shape: mouth(26, 15); parent: hero_head; pos: (4, 20); pose: "lip_sync"; lip_sync: true; stroke: #1c1917; layer: fg }
+
+// Smooth Pocket -> Ear IK Target + Textured Mesh-Skinned Olive Uniform Arm + Sprite-Swapped Hand!
+actor hand_tgt { shape: circle(1); pos: (-38, 12); y: 12 osc 135 every 4.2s ease smooth; x: -38 osc -68 every 4.2s ease smooth; opacity: 0.01; layer: fg }
+actor hero_arm { shape: ik_limb(72, 68); parent: hero_torso; pos: (-46, -24); ik_target: hand_tgt; texture: "olive_sleeve"; width: 28; bend: 1; stroke: #1c1917; layer: fg }
+actor hero_hand { shape: sprite("hand_mic", 46, 56); parent: hand_tgt; pos: (0, -6); smear: true; layer: fg }
+
+// Dropped Microphone Prop (Falls smoothly when hand opens!)
+actor dropped_mic { shape: sprite("mic", 28, 62); pos: (-18, 42); y: 42 osc 148 every 4.2s ease bounce; opacity: 0.95; layer: mid }
+
+sound sfx_ring { wave: bell; freq: 988; dur: 0.35s }
+sound sfx_thump { wave: kick; freq: 110; dur: 0.22s }
+
+// Continuous Unbroken Motion: Mic Drop -> Pocket Reach -> Swap to iPhone -> Lift to Ear & Talk!
+timeline 8.4s loop {
+  at 0.0s { swap_sprite hero_hand "hand_mic"; set_pose hero_mouth "lip_sync" }
+  at 1.4s { play sfx_ring; swap_sprite hero_hand "hand_open" }
+  at 2.1s { play sfx_thump; swap_sprite hero_hand "hand_fist" }
+  at 3.4s { swap_sprite hero_hand "hand_phone" }
+  at 4.4s { set_pose hero_mouth "lip_sync" }
+}
+`,
+        v58_sitcom_couch_2d: `// v58_sitcom_couch_2d.alv — Alvin v5.8 TV CARTOON MODE!
+// Stepped 12 FPS "On-Twos" Timing (step_fps: 12) + Pose-to-Pose Mouths & Deadpan Eyes + Hard Cel-Shading + Sitcom Cuts & SFX!
+stage {
+  mode: "2d"
+  sky: #fbcfe8 -> #f9a8d4
+  ground: #d97706 -> #b45309
+  step_fps: 12
+  vignette: 0.16
+}
+
+camera { zoom: 1.0 }
+
+// Classic Cartoon Living Room Backdrop (Framed Picture + Sofa)
+actor wall_frame { shape: rounded_rect(155, 95, 8); pos: (0, -96); color: #bae6fd; stroke: #78350f; stroke_w: 6; layer: bg }
+actor wall_boat { shape: triangle(54, 44); pos: (0, -92); color: #f8fafc; stroke: #1e293b; stroke_w: 3; layer: bg }
+actor sofa_back { shape: rounded_rect(420, 125, 26); pos: (0, 32); color: #ea580c; stroke: #1c1917; stroke_w: 4.5; cel_shadow: true; layer: mid }
+actor sofa_seat { shape: rounded_rect(445, 72, 18); pos: (0, 92); color: #f97316; stroke: #1c1917; stroke_w: 4.5; layer: mid }
+actor sofa_arm_l { shape: rounded_rect(52, 108, 20); pos: (-204, 62); color: #c2410c; stroke: #1c1917; stroke_w: 4.5; layer: fg }
+actor sofa_arm_r { shape: rounded_rect(52, 108, 20); pos: (204, 62); color: #c2410c; stroke: #1c1917; stroke_w: 4.5; layer: fg }
+
+// Left Character: Animated Sitcom Talker (White Shirt, Green Pants, Talk Visemes + 2-Bone IK Gesturing Arm!)
+actor char1_body { shape: rounded_rect(88, 96, 30); pos: (-95, 58); color: #f8fafc; stroke: #1c1917; stroke_w: 4; cel_shadow: true; layer: fg }
+actor char1_head { shape: circle(38); parent: char1_body; pos: (0, -68); color: #fde68a; stroke: #1c1917; stroke_w: 4; cel_shadow: true; layer: fg }
+actor char1_eye_l { shape: cartoon_eye(11, 13); parent: char1_head; pos: (-13, -8); lids: 0.12; brows: "raised"; blink: 3.1; stroke: #1c1917; layer: fg }
+actor char1_eye_r { shape: cartoon_eye(11, 13); parent: char1_head; pos: (13, -8); lids: 0.12; brows: "raised"; blink: 3.1; stroke: #1c1917; layer: fg }
+actor char1_mouth { shape: mouth(24, 16); parent: char1_head; pos: (2, 16); pose: "talk"; stroke: #1c1917; layer: fg }
+actor gesture_tgt { shape: circle(1); pos: (-18, -12); y: -22 osc 28 every 1.4s ease bounce; opacity: 0.01; layer: fg }
+actor char1_arm { shape: ik_limb(44, 40); parent: char1_body; pos: (34, -8); ik_target: gesture_tgt; color: #fde68a; stroke: #1c1917; layer: fg }
+
+// Right Character: Deadpan Unimpressed Straight-Man (Half-Lidded Eyes + Instant Reaction Pose Swaps!)
+actor char2_body { shape: rounded_rect(82, 92, 26); pos: (95, 60); color: #38bdf8; stroke: #1c1917; stroke_w: 4; cel_shadow: true; layer: fg }
+actor char2_head { shape: ellipse(36, 42); parent: char2_body; pos: (0, -68); color: #86efac; stroke: #1c1917; stroke_w: 4; cel_shadow: true; layer: fg }
+actor char2_eye_l { shape: cartoon_eye(11, 14); parent: char2_head; pos: (-12, -8); lids: 0.52; brows: "neutral"; blink: 2.8; stroke: #1c1917; layer: fg }
+actor char2_eye_r { shape: cartoon_eye(11, 14); parent: char2_head; pos: (12, -8); lids: 0.52; brows: "neutral"; blink: 2.8; stroke: #1c1917; layer: fg }
+actor char2_mouth { shape: mouth(24, 14); parent: char2_head; pos: (0, 18); pose: "frown"; stroke: #1c1917; layer: fg }
+
+sound sfx_boing { wave: boing; freq: 240; dur: 0.45s }
+sound sfx_rimshot { wave: rimshot; freq: 440; dur: 0.55s }
+sound sfx_wah { wave: sad_trombone; freq: 311; dur: 1.1s }
+
+// Sitcom Shot-Reverse-Shot Comedy Timing!
+timeline 10s loop {
+  at 0.0s { cam_cut (0, 10, 1.0); set_pose char1_mouth "talk"; set_pose char2_mouth "frown" }
+  at 3.6s { cam_cut (95, -8, 1.65); set_pose char1_mouth "closed"; set_pose char2_mouth "ooh"; play sfx_boing }
+  at 5.4s { set_pose char2_mouth "frown"; play sfx_rimshot }
+  at 7.5s { cam_cut (0, 10, 1.0); set_pose char1_mouth "grin"; play sfx_wah }
+}
+`,
+        v58_studio_explainer_2d: `// v58_studio_explainer_2d.alv — Alvin v5.8 2D STUDIO DIRECTOR!
+// Multi-Shot Camera Cuts (cam_cut) + Animated Typography (text + typewriter/pop) + Procedural 2-Bone IK Arm + 2D Film Finish!
+stage {
+  mode: "2d"
+  sky: #071024 -> #162447
+  ground: #0c1830 -> #070f20
+  ambient_tint: #090d1f
+  ambient_alpha: 0.14
+  light_pos: (210, -140)
+  light_color: #38bdf8
+  vignette: 0.38
+  grain: true
+}
+
+camera {
+  zoom: 1.0
+  blur_bg: true
+}
+
+// Parallax Glowing Background Orbs (DoF blurred via blur_bg!)
+actor bg_orb_1 { shape: circle(120); pos: (-240, -110); color: #1d4ed8; opacity: 0.22; layer: bg }
+actor bg_orb_2 { shape: circle(145); pos: (260, 85); color: #7c3aed; opacity: 0.20; layer: bg }
+
+// Animated Kurzgesagt-Style Studio Title & Subtitle Cards!
+actor title_main {
+  shape: text("ALVIN v5.8 DIRECTOR", 34)
+  pos: (0, -128)
+  color: #f8fafc
+  glow: 18
+  anim: typewriter
+  anim_dur: 1.8
+  layer: fg
+}
+actor title_sub {
+  shape: text("Camera Cuts  •  2-Bone IK  •  Studio 2D+3D", 16)
+  pos: (0, -90)
+  color: #38bdf8
+  anim: pop
+  anim_delay: 1.3
+  layer: fg
+}
+
+// Glowing Explainer Card on the Right
+actor card_bg {
+  shape: rounded_rect(250, 125, 18)
+  pos: (155, 22)
+  color: #0f172a -> #1e293b
+  stroke: #38bdf8
+  stroke_w: 3
+  shadow: true
+  layer: mid
+}
+actor card_stat {
+  shape: text("10x LESS CODE", 24)
+  pos: (155, 10)
+  color: #fde047
+  glow: 12
+  anim: pop
+  anim_delay: 2.2
+  layer: fg
+}
+actor card_note {
+  shape: text("Zero installs • Runs in Safari", 13)
+  pos: (155, 46)
+  color: #cbd5e1
+  anim: slide
+  anim_delay: 2.6
+  layer: fg
+}
+
+// Cute 2D Host Character with Auto-Blinking Eyes + Procedural 2-Bone IK Pointing Arm!
+actor host_body {
+  shape: rounded_rect(76, 92, 28)
+  pos: (-145, 58)
+  y: 58 osc 50 every 2.8s ease smooth
+  color: #38bdf8 -> #0284c7
+  stroke: #0c4a6e
+  stroke_w: 3
+  rim: #e0f2fe
+  shadow: true
+  layer: fg
+}
+actor host_head {
+  shape: circle(36)
+  parent: host_body
+  pos: (0, -64)
+  color: #f8fafc -> #e2e8f0
+  stroke: #0f172a
+  stroke_w: 3
+  rim: #bae6fd
+  layer: fg
+}
+actor host_eye_l { shape: circle(5.5); parent: host_head; pos: (-11, -4); color: #0f172a; blink: 3.1; layer: fg }
+actor host_eye_r { shape: circle(5.5); parent: host_head; pos: (11, -4); color: #0f172a; blink: 3.1; layer: fg }
+
+// Glowing Orbiting Target Orb — the 2-Bone IK Arm Tracks & Reaches for It Automatically!
+actor ik_orb {
+  shape: circle(11)
+  spline: [(-20, -15), (30, -45), (38, 35), (-18, 55), (-42, 10)]
+  spline_period: 5.5
+  color: #fde047
+  glow: 22
+  smear: true
+  layer: fg
+}
+actor host_ik_arm {
+  shape: ik_limb(68, 62)
+  parent: host_body
+  pos: (30, -16)
+  ik_target: ik_orb
+  color: #38bdf8
+  stroke: #0c4a6e
+  stroke_w: 3
+  rim: #e0f2fe
+  layer: fg
+}
+
+sound cue_pad { wave: pad; freq: 220 to 330; dur: 0.9s }
+sound cue_bell { wave: bell; freq: 523; dur: 0.55s }
+
+// Multi-Shot Directing Timeline (Wide -> Close-Up on Card -> Hero Close-Up -> Wide!)
+timeline 12s loop {
+  at 0.0s { cam_cut (0, 0, 1.0); play cue_pad }
+  at 4.0s { cam_cut (115, 10, 1.38); play cue_bell }
+  at 8.0s { cam_cut (-110, 15, 1.32); play cue_bell }
+}
+`,
+        v58_pixar_bot_3d: `// v58_pixar_bot_3d.alv — Alvin v5.8 3D DIRECTOR SHOWCASE!
+// Organic Lathe Robot + Auto-Blinking 3D Eyes + Live look_at Tracking + Multi-Shot Camera Cuts + Cinema Grade!
+stage {
+  sky: #07132b -> #ff8c52
+  ground: #0f172a
+  stars: true
+  dust: true
+}
+
+post {
+  grade: "cinema"
+  bloom: 0.98
+  flare: 0.48
+  vignette: 0.34
+}
+
+camera {
+  orbit: 11.5
+  height: 4.2
+  look_y: 2.2
+  speed: 0.22
+}
+
+light sun { dir: (0.55, -0.25, -0.80); color: #ffd49e; intensity: 2.35 }
+
+// Sculpted Glowing Pedestal Stage (Organic Revolved Lathe Geometry!)
+actor pedestal {
+  shape: lathe(3.6, 3.2, 2.5, 2.8, 1.2)
+  pos: (0, 0.6, 0)
+  surface: marble
+  color: #1e293b
+  metal: 0.25
+  rough: 0.22
+}
+actor stage_ring {
+  shape: torus(3.3, 0.08)
+  pos: (0, 1.22, 0)
+  rot.x: 90deg
+  color: #38bdf8
+  glow: #38bdf8
+}
+
+// Expressive Mini-Pixar Hover Bot built with Organic Lathe Torso + Head Tracking the Firefly!
+actor bot_body {
+  shape: lathe(0.55, 1.18, 0.95, 0.48, 2.1)
+  pos: (0, 2.65, 0)
+  y: 2.55 osc 2.95 every 2.6s ease smooth
+  color: #f8fafc
+  metal: 0.35
+  rough: 0.18
+}
+actor bot_collar {
+  shape: torus(0.58, 0.09)
+  parent: bot_body
+  pos: (0, 0.98, 0)
+  rot.x: 90deg
+  color: #38bdf8
+  glow: #38bdf8
+}
+actor bot_head {
+  shape: sphere(0.76)
+  parent: bot_body
+  pos: (0, 1.62, 0)
+  look_at: firefly_orb
+  color: #f8fafc
+  metal: 0.3
+  rough: 0.15
+}
+actor bot_visor {
+  shape: box(0.96, 0.42, 0.22)
+  parent: bot_head
+  pos: (0, 0.04, 0.66)
+  color: #090d16
+  metal: 0.85
+  rough: 0.08
+}
+// Auto-Blinking Glowing Cyan 3D Eyes!
+actor bot_eye_l {
+  shape: sphere(0.14)
+  parent: bot_head
+  pos: (-0.24, 0.06, 0.76)
+  color: #38bdf8
+  glow: #38bdf8
+  blink: 3.4
+}
+actor bot_eye_r {
+  shape: sphere(0.14)
+  parent: bot_head
+  pos: (0.24, 0.06, 0.76)
+  color: #38bdf8
+  glow: #38bdf8
+  blink: 3.4
+}
+// Spring-Physics Antenna Floating Behind Head
+actor bot_antenna {
+  shape: sphere(0.16)
+  parent: bot_head
+  pos: (0, 1.02, -0.15)
+  color: #fde047
+  glow: #fde047
+  follow: 0.22
+}
+
+// Orbiting Glowing Firefly Orb (Bot's Head & Eyes Track It Live!)
+actor firefly_orb {
+  shape: sphere(0.28)
+  spline: [(-3.4, 3.8, 3.2), (0.0, 4.9, 4.2), (3.6, 3.4, 2.8), (2.2, 4.4, -2.6), (-2.8, 3.6, -2.2)]
+  spline_period: 7.5
+  color: #fde047
+  glow: #fbbf24
+  trail: #fde047
+}
+
+sound warm_pad { wave: pad; freq: 246 to 329; dur: 1.2s }
+sound soft_bell { wave: bell; freq: 659; dur: 0.6s }
+
+// Multi-Shot 3D Cinema Director Cuts (Wide -> Dramatic Low Hero -> Close-Up!)
+timeline 12s loop {
+  at 0.0s { cam_cut (8.5, 4.8, 9.5); cam_look (0, 2.8, 0); play warm_pad }
+  at 4.0s { cam_cut (-5.2, 2.4, 5.8); cam_look (0, 3.6, 0); play soft_bell }
+  at 8.0s { cam_cut (2.8, 4.6, 4.4); cam_look (0, 4.1, 0); play soft_bell }
+}
+`,
         v57_hoops_1v1_3d: `// v57_hoops_1v1_3d.alv — Alvin v5.7 PLAYABLE 3D 1v1 STREETBALL!
 // WASD/Arrows: Move | Space: Jump & Shoot at Hoop | E: Crossover Dash!
 // Built with v5.7 fn Prefabs, Arrays, True 3D Capsules, Spring Headband, on tick Dribble & Cinema Grade!
@@ -6261,6 +6670,10 @@ when striker hits target {
           if (t.val === 'pause') { this.next(); return { cmd: 'pause' }; }
           if (t.val === 'play') { this.next(); return { cmd: 'play', sound: this.next().val }; }
           if (t.val === 'shake') { this.next(); return { cmd: 'shake', amount: this.parseExpr().val }; }
+          if (t.val === 'cam_cut') { this.next(); return { cmd: 'cam_cut', vec: this.parseValue() }; }
+          if (t.val === 'cam_look') { this.next(); return { cmd: 'cam_look', vec: this.parseValue() }; }
+          if (t.val === 'set_pose') { this.next(); const target = this.interpName(this.next().val); const pose = this.next().val; return { cmd: 'set_pose', target, pose }; }
+          if (t.val === 'swap_sprite') { this.next(); const target = this.interpName(this.next().val); const sprite = this.next().val; return { cmd: 'swap_sprite', target, sprite }; }
           if (t.val === 'respawn') { this.next(); return { cmd: 'respawn', target: this.interpName(this.next().val) }; }
           if (t.val === 'reset_scene') { this.next(); return { cmd: 'reset_scene' }; }
           if (t.val === 'burst') {
@@ -6432,11 +6845,121 @@ when striker hits target {
       // =========================================================================
       // 5. PROCEDURAL WEB AUDIO SYNTHESIZER
       // =========================================================================
+
+      // =========================================================================
+      // ALVIN v5.8 PHOTO & PUPPET ENGINE: Sprite Cache + Textured Mesh IK + Audio Lip-Sync
+      // =========================================================================
+      window.ALVIN_USER_SPRITES = window.ALVIN_USER_SPRITES || {};
+      const ALVIN_SPRITE_CACHE = {};
+      function buildBuiltInSprite(key) {
+        const c = document.createElement('canvas');
+        if (key === 'olive_sleeve' || key === 'suit_sleeve' || key === 'denim_sleeve') {
+          c.width = 128; c.height = 48;
+          const g = c.getContext('2d');
+          const pal = key === 'suit_sleeve' ? ['#1e293b', '#334155', '#0f172a'] :
+                      key === 'denim_sleeve' ? ['#1d4ed8', '#3b82f6', '#1e3a8a'] :
+                                               ['#524b30', '#6b6340', '#38331f'];
+          const grad = g.createLinearGradient(0, 0, 0, 48);
+          grad.addColorStop(0, pal[1]); grad.addColorStop(0.45, pal[0]); grad.addColorStop(1, pal[2]);
+          g.fillStyle = grad; g.fillRect(0, 0, 128, 48);
+          // Realistic woven fabric creases & seam highlight
+          g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 2;
+          for (let x = 14; x < 120; x += 22) { g.beginPath(); g.moveTo(x, 6); g.lineTo(x + 8, 42); g.stroke(); }
+          g.strokeStyle = 'rgba(0,0,0,0.22)'; g.lineWidth = 2.5;
+          g.beginPath(); g.moveTo(0, 3); g.lineTo(128, 3); g.moveTo(0, 45); g.lineTo(128, 45); g.stroke();
+          // Khaki inner cuff at wrist end
+          g.fillStyle = '#c8be98'; g.fillRect(116, 5, 12, 38);
+          return c;
+        }
+        c.width = 64; c.height = 76;
+        const g = c.getContext('2d');
+        g.lineCap = 'round'; g.lineJoin = 'round';
+        if (key === 'mic') {
+          g.fillStyle = '#18181b'; g.strokeStyle = '#09090b'; g.lineWidth = 3;
+          g.beginPath(); g.ellipse(32, 20, 14, 17, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+          g.fillStyle = '#3f3f46'; g.fillRect(26, 35, 12, 34); g.strokeRect(26, 35, 12, 34);
+          return c;
+        }
+        if (key === 'iphone') {
+          g.fillStyle = '#27272a'; g.strokeStyle = '#09090b'; g.lineWidth = 3;
+          g.beginPath(); g.roundRect(14, 8, 36, 60, 7); g.fill(); g.stroke();
+          g.fillStyle = '#52525b'; g.beginPath(); g.roundRect(18, 12, 16, 16, 4); g.fill();
+          g.fillStyle = '#09090b';
+          g.beginPath(); g.arc(23, 17, 2.6, 0, Math.PI * 2); g.arc(23, 24, 2.6, 0, Math.PI * 2); g.arc(30, 20, 2.6, 0, Math.PI * 2); g.fill();
+          return c;
+        }
+        // Hand sprites: hand_open, hand_fist, hand_mic, hand_phone
+        if (key === 'hand_mic') {
+          const m = buildBuiltInSprite('mic'); g.drawImage(m, 0, -8);
+        } else if (key === 'hand_phone') {
+          const p = buildBuiltInSprite('iphone'); g.save(); g.translate(10, 4); g.rotate(-0.22); g.drawImage(p, -8, -4); g.restore();
+        }
+        g.fillStyle = '#e7b89c'; g.strokeStyle = '#1c1917'; g.lineWidth = 3;
+        if (key === 'hand_open') {
+          g.beginPath(); g.ellipse(32, 48, 16, 15, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+          for (let i = -2; i <= 2; i++) {
+            g.beginPath(); g.moveTo(32 + i * 6, 36); g.lineTo(32 + i * 9, 16 + Math.abs(i) * 3); g.stroke();
+          }
+        } else {
+          g.beginPath(); g.roundRect(18, 32, 28, 28, 11); g.fill(); g.stroke();
+          g.beginPath(); g.moveTo(22, 40); g.lineTo(42, 40); g.moveTo(22, 48); g.lineTo(42, 48); g.stroke();
+        }
+        return c;
+      }
+      function getAlvinSprite(key) {
+        if (!key) return null;
+        if (window.ALVIN_USER_SPRITES && window.ALVIN_USER_SPRITES[key]) return window.ALVIN_USER_SPRITES[key];
+        if (ALVIN_SPRITE_CACHE[key]) return ALVIN_SPRITE_CACHE[key];
+        if (/^(https?:|data:image|blob:)/i.test(key)) {
+          const img = new Image(); img.crossOrigin = 'anonymous'; img.src = key;
+          ALVIN_SPRITE_CACHE[key] = img;
+          return img;
+        }
+        const built = buildBuiltInSprite(key);
+        ALVIN_SPRITE_CACHE[key] = built;
+        return built;
+      }
+      function drawTexturedBone(ctx, x0, y0, x1, y1, width, tex, u0, u1) {
+        const dx = x1 - x0, dy = y1 - y0;
+        const len = Math.max(4, Math.hypot(dx, dy));
+        const ang = Math.atan2(dy, dx);
+        const tw = tex.naturalWidth || tex.width || 128;
+        const th = tex.naturalHeight || tex.height || 48;
+        ctx.save();
+        ctx.translate(x0, y0);
+        ctx.rotate(ang);
+        ctx.beginPath();
+        ctx.roundRect(-width * 0.25, -width * 0.5, len + width * 0.5, width, width * 0.48);
+        ctx.clip();
+        ctx.drawImage(tex, u0 * tw, 0, Math.max(1, (u1 - u0) * tw), th, -width * 0.25, -width * 0.5, len + width * 0.5, width);
+        ctx.restore();
+      }
+
       class AlvinAudio {
         constructor() {
           this.ctx = null;
           this.enabled = true;
           this.mediaDest = null;
+          this.analyser = null;
+          this._lipBuf = null;
+          this._userAudioBuf = null;
+          this._userAudioSrc = null;
+        }
+        getLipLevel(tSec) {
+          if (this.analyser && this._lipBuf && this.ctx && this.ctx.state === 'running') {
+            this.analyser.getByteTimeDomainData(this._lipBuf);
+            let sum = 0;
+            for (let i = 0; i < this._lipBuf.length; i++) {
+              const v = (this._lipBuf[i] - 128) / 128;
+              sum += v * v;
+            }
+            const rms = Math.sqrt(sum / this._lipBuf.length);
+            if (rms > 0.015) return Math.min(1, rms * 5.2);
+          }
+          // Deterministic natural speech cadence fallback when silent/muted
+          const t = tSec || 0;
+          const gate = (Math.sin(t * 1.45) > -0.35) ? 1 : 0;
+          return gate * Math.max(0, Math.min(1, 0.52 * (0.5 + 0.5 * Math.sin(t * 25.0)) + 0.35 * (0.5 + 0.5 * Math.sin(t * 41.0 + 1.3))));
         }
         ensure() {
           if (!this.ctx) {
@@ -6444,6 +6967,7 @@ when striker hits target {
             if (!AC) return false;
             this.ctx = new AC();
             this.mediaDest = this.ctx.createMediaStreamDestination();
+            this.analyser = this.ctx.createAnalyser(); this.analyser.fftSize = 256; this._lipBuf = new Uint8Array(this.analyser.frequencyBinCount);
           }
           if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
           return true;
@@ -6461,6 +6985,44 @@ when striker hits target {
           out.connect(ctx.destination);
           if (this.mediaDest) out.connect(this.mediaDest);
 
+          if (kind === 'boing') {
+            const o = ctx.createOscillator(); o.type = 'sine';
+            o.frequency.setValueAtTime(fStart * 0.65, now);
+            o.frequency.exponentialRampToValueAtTime(fStart * 1.9, now + dur * 0.35);
+            o.frequency.exponentialRampToValueAtTime(fStart * 0.9, now + dur * 0.7);
+            o.frequency.exponentialRampToValueAtTime(fStart * 1.4, now + dur);
+            out.gain.setValueAtTime(0.32, now);
+            out.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            o.connect(out); o.start(now); o.stop(now + dur + 0.02);
+            return;
+          }
+          if (kind === 'sad_trombone') {
+            [1.0, 0.944, 0.891, 0.841].forEach((r, idx) => {
+              const st = now + idx * (dur * 0.24);
+              const nd = idx === 3 ? dur * 0.42 : dur * 0.20;
+              const o = ctx.createOscillator(); o.type = 'sawtooth';
+              const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 950;
+              o.frequency.setValueAtTime(fStart * r, st);
+              if (idx === 3) o.frequency.linearRampToValueAtTime(fStart * r * 0.88, st + nd);
+              const g = ctx.createGain();
+              g.gain.setValueAtTime(0.18, st); g.gain.exponentialRampToValueAtTime(0.001, st + nd);
+              o.connect(f); f.connect(g); g.connect(out); o.start(st); o.stop(st + nd + 0.02);
+            });
+            return;
+          }
+          if (kind === 'rimshot' || kind === 'crunch') {
+            const bufLen = Math.floor(ctx.sampleRate * Math.min(dur, 0.45));
+            const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+            const ch = buf.getChannelData(0);
+            for (let i = 0; i < bufLen; i++) ch[i] = Math.random() * 2 - 1;
+            const nSrc = ctx.createBufferSource(); nSrc.buffer = buf;
+            const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
+            bp.frequency.value = kind === 'crunch' ? 2400 : 3800; bp.Q.value = 0.8;
+            out.gain.setValueAtTime(0.30, now);
+            out.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            nSrc.connect(bp); bp.connect(out); nSrc.start(now); nSrc.stop(now + dur + 0.02);
+            return;
+          }
           if (kind === 'snare') {
             const bufLen = Math.floor(ctx.sampleRate * Math.min(dur, 0.5));
             const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
@@ -7194,7 +7756,7 @@ when striker hits target {
       function build2DFromAST(ast) {
         rt2d.active = true;
         rt2d.actors = {}; rt2d.list = []; rt2d.particles = []; rt2d.popups = [];
-        rt2d.camX = 0; rt2d.camY = 0; rt2d.zoom = 1.0;
+        rt2d.camX = 0; rt2d.camY = 0; rt2d.zoom = 1.0; rt2d.hasCut = false; rt2d.cutX = 0; rt2d.cutY = 0; rt2d.cutZoom = 1.0;
         if (canvas2d) canvas2d.classList.remove('hidden');
 
         ast.actors.forEach((a, idx) => {
@@ -7226,7 +7788,7 @@ when striker hits target {
             blinkPeriod: (p.blink && p.blink.val) ? p.blink.val : 0,
             squashAmt: (p.squash && p.squash.val) ? p.squash.val : 0,
             prevY: initY,
-            sqX: 1.0, sqY: 1.0
+            sqX: 1.0, sqY: 1.0, pose: (p.pose && p.pose.val) || null
           };
           rt2d.actors[a.name] = obj;
           rt2d.list.push(obj);
@@ -7327,6 +7889,159 @@ when striker hits target {
           ctx.closePath(); ctx.fill();
           ctx.restore();
           return;
+        } else if (name === 'text') {
+          const rawStr = String(a[0] !== undefined ? a[0] : 'Alvin');
+          const fSize = Number(a[1]) || 24;
+          const anim = (this && this.anim) || null;
+          const delay = (this && this.animDelay) || 0;
+          const dur = (this && this.animDur) || 1.2;
+          const lt = Math.max(0, (runtime.time || 0) - delay);
+          let disp = rawStr;
+          let sc = 1.0, dy = 0, al = 1.0;
+          if (anim === 'typewriter') {
+            const count = Math.floor(Math.min(1, lt / Math.max(0.1, dur)) * rawStr.length);
+            disp = rawStr.slice(0, count);
+          } else if (anim === 'pop') {
+            const u = Math.min(1, lt / 0.45);
+            sc = u <= 0 ? 0.001 : (1.0 + 1.7 * Math.pow(u - 1, 3) + 0.7 * Math.pow(u - 1, 2));
+            al = Math.min(1, u * 2.5);
+          } else if (anim === 'slide') {
+            const u = Math.min(1, lt / 0.55);
+            const e = 1 - Math.pow(1 - u, 3);
+            dy = (1 - e) * 26;
+            al = e;
+          }
+          if (lt <= 0 && delay > 0) return;
+          ctx.save();
+          ctx.globalAlpha *= al;
+          ctx.translate(0, dy);
+          ctx.scale(sc, sc);
+          ctx.font = `800 ${fSize}px Inter, system-ui, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          if (strokeCol) { ctx.strokeText(disp, 0, 0); }
+          ctx.fillText(disp, 0, 0);
+          ctx.restore();
+          return;
+        } else if (name === 'mouth') {
+          const mw = Number(a[0]) || 24, mh = Number(a[1]) || 14;
+          let pose = (this && this.pose) || 'closed';
+          if (pose === 'talk') {
+            const seq = ['open', 'ooh', 'closed', 'grin', 'open', 'chomp'];
+            pose = seq[Math.floor((runtime.time || 0) * 8.5) % seq.length];
+          }
+          if (pose === 'lip_sync' || (this && this.lipSync)) {
+            const lv = (typeof audio !== 'undefined' && audio.getLipLevel) ? audio.getLipLevel(runtime.time || 0) : 0.4;
+            pose = lv < 0.16 ? 'closed' : (lv < 0.42 ? 'ooh' : (lv < 0.72 ? 'open' : 'grin'));
+          }
+          ctx.save();
+          ctx.strokeStyle = strokeCol || '#1c1917'; ctx.lineWidth = strokeW || 3.2; ctx.lineCap = 'round';
+          if (pose === 'closed') {
+            ctx.beginPath(); ctx.moveTo(-mw * 0.55, 0); ctx.lineTo(mw * 0.55, 0); ctx.stroke();
+          } else if (pose === 'frown') {
+            ctx.beginPath(); ctx.arc(0, mh * 0.65, mw * 0.52, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+          } else if (pose === 'grin') {
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath(); ctx.arc(0, -mh * 0.15, mw * 0.58, 0.1 * Math.PI, 0.9 * Math.PI); ctx.closePath(); ctx.fill(); ctx.stroke();
+          } else if (pose === 'ooh') {
+            ctx.fillStyle = '#7f1d1d';
+            ctx.beginPath(); ctx.ellipse(0, 0, mw * 0.34, mh * 0.55, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          } else {
+            ctx.fillStyle = '#7f1d1d';
+            ctx.beginPath(); ctx.ellipse(0, 0, mw * 0.55, mh * (pose === 'chomp' ? 0.68 : 0.52), 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#f472b6';
+            ctx.beginPath(); ctx.ellipse(0, mh * 0.22, mw * 0.3, mh * 0.22, 0, 0, Math.PI * 2); ctx.fill();
+            if (pose === 'chomp') {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(-mw * 0.34, -mh * 0.45, mw * 0.68, mh * 0.26);
+            }
+          }
+          ctx.restore();
+          return;
+        } else if (name === 'cartoon_eye') {
+          const rx = Number(a[0]) || 11, ry = Number(a[1]) || 13;
+          const lids = (this && this.lids !== undefined) ? this.lids : 0.0;
+          const brows = (this && this.brows) || 'neutral';
+          ctx.save();
+          ctx.strokeStyle = strokeCol || '#1c1917'; ctx.lineWidth = strokeW || 3.0;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          if (isBlinking) {
+            ctx.beginPath(); ctx.moveTo(-rx, 0); ctx.lineTo(rx, 0); ctx.stroke();
+          } else {
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath(); ctx.arc(rx * 0.14, 0, Math.min(rx, ry) * 0.34, 0, Math.PI * 2); ctx.fill();
+            if (lids > 0.04) {
+              ctx.save();
+              ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.clip();
+              const ly = -ry + ry * 2.0 * Math.min(0.8, lids);
+              ctx.fillStyle = '#cbd5e1';
+              ctx.fillRect(-rx - 2, -ry - 2, rx * 2 + 4, ly + ry + 2);
+              ctx.beginPath(); ctx.moveTo(-rx, ly); ctx.lineTo(rx, ly); ctx.stroke();
+              ctx.restore();
+            }
+          }
+          const by = -ry - 5;
+          ctx.beginPath();
+          if (brows === 'angry') { ctx.moveTo(-rx, by - 2); ctx.lineTo(rx, by + 5); }
+          else if (brows === 'raised') { ctx.arc(0, by + 4, rx * 0.9, Math.PI * 1.15, Math.PI * 1.85); }
+          else { ctx.moveTo(-rx * 0.85, by); ctx.lineTo(rx * 0.85, by); }
+          ctx.stroke();
+          ctx.restore();
+          return;
+        } else if (name === 'sprite') {
+          const key = (this && this.spriteOverride) || String(a[0] || 'hand_open').replace(/^["']|["']$/g, '');
+          const sw = Number(a[1]) || 64, sh = Number(a[2]) || 64;
+          const img = getAlvinSprite(key);
+          if (img && (img.complete !== false)) {
+            ctx.save();
+            if (this && this.swapFlash > 0) {
+              ctx.globalAlpha = 0.35;
+              ctx.drawImage(img, -sw * 0.5 - 4, -sh * 0.5 + 3, sw, sh);
+              ctx.globalAlpha = 1.0;
+            }
+            ctx.drawImage(img, -sw * 0.5, -sh * 0.5, sw, sh);
+            ctx.restore();
+          }
+          return;
+        } else if (name === 'ik_limb') {
+          const L1 = Number(a[0]) || 60, L2 = Number(a[1]) || 55;
+          const tx = (this && this.ikDx !== undefined) ? this.ikDx : L1 + L2 * 0.5;
+          const ty = (this && this.ikDy !== undefined) ? this.ikDy : 0;
+          const d = Math.max(4, Math.min(L1 + L2 - 1, Math.hypot(tx, ty)));
+          const baseAng = Math.atan2(ty, tx);
+          const cosA = Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)));
+          const bendDir = (this && this.bendDir !== undefined) ? this.bendDir : -1;
+          const a1 = baseAng + bendDir * Math.acos(cosA);
+          const ex = Math.cos(a1) * L1, ey = Math.sin(a1) * L1;
+          const limbW = (this && this.limbW) || 14;
+          const texKey = this && this.textureKey;
+          if (texKey) {
+            const tex = getAlvinSprite(texKey);
+            if (tex && (tex.complete !== false)) {
+              ctx.save();
+              drawTexturedBone(ctx, 0, 0, ex, ey, limbW * 1.08, tex, 0.0, 0.52);
+              drawTexturedBone(ctx, ex, ey, tx, ty, limbW * 0.94, tex, 0.48, 1.0);
+              ctx.restore();
+              return;
+            }
+          }
+          ctx.save();
+          ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          if (strokeCol) {
+            ctx.strokeStyle = strokeCol; ctx.lineWidth = 17;
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(ex, ey); ctx.lineTo(tx, ty); ctx.stroke();
+          }
+          ctx.strokeStyle = fillStyle; ctx.lineWidth = 11;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(ex, ey); ctx.lineTo(tx, ty); ctx.stroke();
+          // Rounded elbow & hand joints
+          ctx.fillStyle = fillStyle;
+          [[0, 0, 7], [ex, ey, 6.5], [tx, ty, 7.5]].forEach(([jx, jy, jr]) => {
+            ctx.beginPath(); ctx.arc(jx, jy, jr, 0, Math.PI * 2); ctx.fill();
+            if (strokeCol) { ctx.lineWidth = 2.5; ctx.strokeStyle = strokeCol; ctx.stroke(); }
+          });
+          ctx.restore();
+          return;
         } else if (name === 'path' && typeof a[0] === 'string' && typeof Path2D !== 'undefined') {
           const p2d = new Path2D(a[0]);
           ctx.fill(p2d);
@@ -7340,7 +8055,9 @@ when striker hits target {
       function stepAndRender2D(dt) {
         if (!ctx2d || !runtime.ast) return;
         runtime.time += dt;
-        const t = runtime.time, ast = runtime.ast;
+        const tRaw = runtime.time, ast = runtime.ast;
+        const stepFps = (ast.stage && ast.stage.step_fps && ast.stage.step_fps.val) || 0;
+        const t = stepFps > 0 ? (Math.floor(tRaw * stepFps) / stepFps) : tRaw;
         runtime.lastDt = dt; if (ast.tickHandlers) ast.tickHandlers.forEach(stmts => execStmts(stmts)); ast.keyHandlers.forEach(kh => { if (runtime.keys.has(kh.key)) execStmts(kh.stmts); });
         if (ast.timers) {
           ast.timers.forEach((tm, idx) => {
@@ -7349,7 +8066,7 @@ when striker hits target {
           });
         }
         ast.timelines.forEach((tl, ti) => {
-          const localT = tl.loop ? (t % tl.duration) : t;
+          const localT = tl.loop ? (tRaw % tl.duration) : tRaw;
           if (tl.loop && localT < dt * 1.5) for (const k of Array.from(runtime.firedEvents)) if (k.startsWith(`tl_${ti}_`)) runtime.firedEvents.delete(k);
           tl.events.forEach((ev, ei) => {
             const key = `tl_${ti}_${ei}`;
@@ -7358,8 +8075,12 @@ when striker hits target {
         });
 
         const cam = ast.camera || {};
-        const targetZoom = evalMotion2D(cam.zoom, t) || ((cam.zoom && cam.zoom.val) || 1.0);
-        rt2d.zoom = targetZoom;
+        const baseZoom = evalMotion2D(cam.zoom, t) || ((cam.zoom && cam.zoom.val) || 1.0);
+        if (rt2d.hasCut) {
+          rt2d.zoom += (rt2d.cutZoom - rt2d.zoom) * Math.min(1, dt * 5.0);
+        } else {
+          rt2d.zoom = baseZoom;
+        }
         let sxShake = 0, syShake = 0;
         if (runtime.shakeAmt > 0.05) { sxShake = (Math.random() - 0.5) * runtime.shakeAmt; syShake = (Math.random() - 0.5) * runtime.shakeAmt; runtime.shakeAmt *= Math.pow(0.03, dt); }
 
@@ -7425,7 +8146,10 @@ when striker hits target {
         };
         rt2d.list.forEach(computeWorld);
 
-        if (cam.track && cam.track.val && rt2d.actors[cam.track.val]) {
+        if (rt2d.hasCut) {
+          rt2d.camX += (rt2d.cutX - rt2d.camX) * Math.min(1, dt * 5.0);
+          rt2d.camY += (rt2d.cutY - rt2d.camY) * Math.min(1, dt * 5.0);
+        } else if (cam.track && cam.track.val && rt2d.actors[cam.track.val]) {
           const tr = rt2d.actors[cam.track.val];
           rt2d.camX += (tr.worldX * 0.42 - rt2d.camX) * Math.min(1, dt * 4.5);
           rt2d.camY += ((tr.worldY - 25) * 0.25 - rt2d.camY) * Math.min(1, dt * 4.5);
@@ -7521,7 +8245,37 @@ when striker hits target {
             ctx2d.restore();
           }
 
-          draw2DShape(ctx2d, p.shape, fillStyle, p.stroke && p.stroke.val, p.stroke_w && p.stroke_w.val, isBlink);
+          const shapeCtx = {
+            anim: p.anim && p.anim.val,
+            animDelay: (p.anim_delay && p.anim_delay.val) || 0,
+            animDur: (p.anim_dur && p.anim_dur.val) || 1.2,
+            pose: a.pose || (p.pose && p.pose.val) || null,
+            lids: (p.lids && p.lids.val !== undefined) ? p.lids.val : 0.0,
+            brows: (p.brows && p.brows.val) || 'neutral',
+            textureKey: (p.texture && p.texture.val) ? String(p.texture.val).replace(/^["']|["']$/g, '') : null,
+            limbW: (p.width && Number(p.width.val)) || 14,
+            bendDir: (p.bend && Number(p.bend.val)) ? Math.sign(Number(p.bend.val)) : -1,
+            spriteOverride: a.spriteOverride || null,
+            swapFlash: a.swapFlash || 0,
+            lipSync: !!(p.lip_sync && String(p.lip_sync.val) === 'true')
+          };
+          if (a.swapFlash > 0) a.swapFlash = Math.max(0, a.swapFlash - 0.016);
+          if (p.lip_nod && Number(p.lip_nod.val)) {
+            const lv = (typeof audio !== 'undefined' && audio.getLipLevel) ? audio.getLipLevel(runtime.time || 0) : 0;
+            ctx2d.rotate((lv - 0.35) * Number(p.lip_nod.val) * Math.PI / 180);
+          }
+          if (p.cel_shadow && p.cel_shadow.val === 'true') {
+            ctx2d.save();
+            ctx2d.translate(5, 5);
+            draw2DShape.call(shapeCtx, ctx2d, p.shape, 'rgba(15,23,42,0.22)', null, 0, isBlink);
+            ctx2d.restore();
+          }
+          if (p.ik_target && p.ik_target.val && rt2d.actors[p.ik_target.val]) {
+            const it = rt2d.actors[p.ik_target.val];
+            shapeCtx.ikDx = (it.worldX - a.worldX) / Math.max(0.05, a.worldScale);
+            shapeCtx.ikDy = (it.worldY - a.worldY) / Math.max(0.05, a.worldScale);
+          }
+          draw2DShape.call(shapeCtx, ctx2d, p.shape, fillStyle, p.stroke && p.stroke.val, p.stroke_w && p.stroke_w.val, isBlink);
           ctx2d.restore();
         });
 
@@ -7545,6 +8299,15 @@ when striker hits target {
           lg.addColorStop(0.45, lc);
           lg.addColorStop(1, 'rgba(0,0,0,0)');
           ctx2d.fillStyle = lg;
+          ctx2d.fillRect(0, 0, cw, ch);
+          ctx2d.restore();
+        }
+        if (st.vignette && st.vignette.val > 0.01) {
+          ctx2d.save();
+          const vg = ctx2d.createRadialGradient(cw * 0.5, ch * 0.5, Math.min(cw, ch) * 0.28, cw * 0.5, ch * 0.5, Math.max(cw, ch) * 0.72);
+          vg.addColorStop(0, 'rgba(0,0,0,0)');
+          vg.addColorStop(1, `rgba(2,6,23,${Math.min(0.75, st.vignette.val)})`);
+          ctx2d.fillStyle = vg;
           ctx2d.fillRect(0, 0, cw, ch);
           ctx2d.restore();
         }
@@ -7620,7 +8383,7 @@ when striker hits target {
         runtime.oceanMesh = null;
         runtime.skyMat = null;
         runtime.time = 0;
-        runtime.shakeAmt = 0;
+        runtime.shakeAmt = 0; runtime.camCutPos = null; runtime.camCutLook = null;
         runtime.firedEvents.clear();
         runtime.collisionCooldowns.clear();
         runtime.projectiles = [];
@@ -7650,6 +8413,37 @@ when striker hits target {
           case 'cylinder': return new THREE.CylinderGeometry(a[0] || 0.5, a[0] || 0.5, a[1] || 1.5, 20);
           case 'cone': return new THREE.ConeGeometry(a[0] || 0.6, a[1] || 1.5, 20);
           case 'torus': return new THREE.TorusGeometry(a[0] || 0.8, a[1] || 0.2, 16, 40);
+          case 'lathe': {
+            const h = a[4] || 2.0;
+            const rs = [a[0] || 0.5, a[1] || 1.0, a[2] || 0.8, a[3] || 0.4];
+            const ctrl = rs.map((r, idx) => new THREE.Vector2(Math.max(0.02, r), -h * 0.5 + (idx / (rs.length - 1)) * h));
+            const curve = new THREE.SplineCurve(ctrl);
+            const pts = curve.getPoints(22).map(p => new THREE.Vector2(Math.max(0.02, p.x), p.y));
+            return new THREE.LatheGeometry(pts, 28);
+          }
+          case 'verlet_cloth': {
+            const cw = Number(a[0]) || 4.0, ch = Number(a[1]) || 2.5, segs = 8;
+            const g = new THREE.PlaneGeometry(cw, ch, segs, segs);
+            const posAttr = g.attributes.position;
+            const curP = [], prevP = [], pinned = [];
+            for (let vi = 0; vi < posAttr.count; vi++) {
+              const vx = posAttr.getX(vi), vy = posAttr.getY(vi), vz = posAttr.getZ(vi);
+              curP.push(new THREE.Vector3(vx, vy, vz));
+              prevP.push(new THREE.Vector3(vx, vy, vz));
+              pinned.push((vi % (segs + 1)) === 0);
+            }
+            const links = [];
+            const addL = (i1, i2) => links.push([i1, i2, curP[i1].distanceTo(curP[i2])]);
+            for (let r = 0; r <= segs; r++) {
+              for (let c = 0; c <= segs; c++) {
+                const i = r * (segs + 1) + c;
+                if (c < segs) addL(i, i + 1);
+                if (r < segs) addL(i, i + (segs + 1));
+              }
+            }
+            g.userData.verlet = { segs, curP, prevP, pinned, links };
+            return g;
+          }
           case 'octahedron': return new THREE.OctahedronGeometry(a[0] || 0.7, 0);
           case 'capsule': {
             const cr = a[0] || 0.45, ch = a[1] || 1.0, pts = [];
@@ -8831,9 +9625,16 @@ when striker hits target {
             mesh: obj3d,
             props: p,
             basePos: new THREE.Vector3(posV[0], posV[1], posV[2]),
-            vel: new THREE.Vector3(0, 0, 0),
-            angVel: new THREE.Vector3(0, 0, 0),
-            dynamic: p.physics && p.physics.val === 'dynamic',
+            vel: (p.vel && p.vel.type === 'vec3') ? new THREE.Vector3(p.vel.val[0] || 0, p.vel.val[1] || 0, p.vel.val[2] || 0) : new THREE.Vector3(0, 0, 0),
+            angVel: (p.spin && p.spin.type === 'vec3') ? new THREE.Vector3(p.spin.val[0] || 0, p.spin.val[1] || 0, p.spin.val[2] || 0) : new THREE.Vector3(0, 0, 0),
+            dynamic: p.physics && (p.physics.val === 'dynamic' || p.physics.val === 'rigid'),
+            isRigid: !!(p.physics && p.physics.val === 'rigid'),
+            mass: Math.max(0.1, Number(p.mass && p.mass.val) || 1.0),
+            restitution: (p.restitution && p.restitution.val !== undefined) ? Number(p.restitution.val) : 0.45,
+            friction: (p.friction && p.friction.val !== undefined) ? Number(p.friction.val) : 0.86,
+            magnus: (p.magnus && Number(p.magnus.val)) || 0.0,
+            drag: (p.drag && Number(p.drag.val)) || 0.0,
+            windForce: (p.wind && Number(p.wind.val)) || 9.0,
             ai: p.ai || null,
             patrolDir: 1,
             radius,
@@ -8855,6 +9656,8 @@ when striker hits target {
           actorObj.localOff = posV.slice();
           actorObj.springVel = new THREE.Vector3();
           actorObj.springInit = false;
+          actorObj.lookAtName = (p.look_at && p.look_at.val) || null;
+          actorObj.blinkPeriod = (p.blink && p.blink.val) ? p.blink.val : 0;
           runtime.actors[a.name] = actorObj;
           runtime.actorList.push(actorObj);
         });
@@ -8886,9 +9689,11 @@ when striker hits target {
         wrap.innerHTML = '';
         Object.keys(runtime.vars).forEach(k => {
           if (barVars.has(k)) return;
+          const v = runtime.vars[k];
+          if (typeof v !== 'number' || Number.isNaN(v)) return;
           const pill = document.createElement('span');
           pill.className = 'px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-md border border-cyan-400/30 font-mono-code text-xs font-semibold text-cyan-200';
-          pill.textContent = `${k}: ${Math.round(runtime.vars[k])}`;
+          pill.textContent = `${k}: ${Math.round(v)}`;
           wrap.appendChild(pill);
         });
       }
@@ -9074,6 +9879,20 @@ when striker hits target {
             audio.play(runtime.ast.sounds[s.sound]);
           } else if (s.cmd === 'shake') {
             runtime.shakeAmt = Math.max(runtime.shakeAmt, s.amount);
+          } else if (s.cmd === 'cam_cut' && s.vec && s.vec.kind === 'vec') {
+            const v = s.vec.vals.map(x => x.val);
+            if (rt2d.active) {
+              rt2d.cutX = v[0] || 0; rt2d.cutY = v[1] || 0; rt2d.cutZoom = v[2] || 1.0; rt2d.hasCut = true;
+            } else {
+              runtime.camCutPos = new THREE.Vector3(v[0] || 0, v[1] || 5, v[2] || 12);
+            }
+          } else if (s.cmd === 'cam_look' && s.vec && s.vec.kind === 'vec') {
+            const v = s.vec.vals.map(x => x.val);
+            runtime.camCutLook = new THREE.Vector3(v[0] || 0, v[1] || 2, v[2] || 0);
+          } else if (s.cmd === 'set_pose') {
+            if (rt2d.active && rt2d.actors[s.target]) rt2d.actors[s.target].pose = s.pose;
+          } else if (s.cmd === 'swap_sprite') {
+            if (rt2d.active && rt2d.actors[s.target]) { rt2d.actors[s.target].spriteOverride = s.sprite; rt2d.actors[s.target].swapFlash = 0.14; }
           } else if (s.cmd === 'reset_scene') {
             buildFromAST(runtime.ast);
             return;
@@ -9169,7 +9988,7 @@ when striker hits target {
           const ratio = Math.max(4, Math.round(estJavaPy / alvLines));
           const badge = document.getElementById('codeRatioBadge');
           if (badge) badge.textContent = `~${ratio}x vs Java/Py`;
-          logConsole(`[Alvin v5.7 Cinema Motion] Compiled in ${ms}ms -> ${ast.actors.length} actors, ${Object.keys(ast.shaders).length} shaders, ${Object.keys(ast.meshes).length} meshes, ${Object.keys(ast.fns).length} fns (~${ratio}x shorter than Java/Python).`, 'text-emerald-400');
+          logConsole(`[Alvin v5.8 Director] Compiled in ${ms}ms -> ${ast.actors.length} actors, ${Object.keys(ast.shaders).length} shaders, ${Object.keys(ast.meshes).length} meshes, ${Object.keys(ast.fns).length} fns (~${ratio}x shorter than Java/Python).`, 'text-emerald-400');
         } catch (err) {
           document.getElementById('compileStatus').textContent = 'Syntax Error';
           const cpErr = document.getElementById('consolePanel'); if (cpErr) cpErr.classList.remove('hidden');
@@ -9275,6 +10094,14 @@ when striker hits target {
               m.rotation.copy(par.rotation);
             }
           }
+          if (act.lookAtName && runtime.actors[act.lookAtName]) {
+            m.lookAt(runtime.actors[act.lookAtName].mesh.position);
+          }
+          if (act.blinkPeriod > 0) {
+            const isB = (t % act.blinkPeriod) > (act.blinkPeriod - 0.13);
+            const ty = isB ? 0.08 : 1.0;
+            m.scale.y += (ty - m.scale.y) * Math.min(1, dt * 28);
+          }
 
           // v2.0 Declarative AI Behaviors!
           if (act.ai) {
@@ -9318,12 +10145,134 @@ when striker hits target {
             }
           }
 
+          // Live 3D Verlet Cloth Solver (60 FPS deterministic particle grid with wind + rigid-body sphere interaction!)
+          if (m.geometry && m.geometry.userData && m.geometry.userData.verlet) {
+            if (m.material && m.material.side !== THREE.DoubleSide) { m.material.side = THREE.DoubleSide; m.material.needsUpdate = true; }
+            const v = m.geometry.userData.verlet;
+            const subDt = Math.min(0.025, dt);
+            const wx = (act.windForce || 9.0) * (0.75 + 0.45 * Math.sin(t * 2.8) + 0.25 * Math.cos(t * 6.1));
+            const wz = (act.windForce || 9.0) * 0.45 * Math.sin(t * 3.7 + 0.9);
+            for (let vi = 0; vi < v.curP.length; vi++) {
+              if (v.pinned[vi]) continue;
+              const cp = v.curP[vi], pp = v.prevP[vi];
+              const vx = (cp.x - pp.x) * 0.982, vy = (cp.y - pp.y) * 0.982, vz = (cp.z - pp.z) * 0.982;
+              pp.copy(cp);
+              cp.x += vx + wx * subDt * subDt;
+              cp.y += vy + (grav * 0.28) * subDt * subDt;
+              cp.z += vz + wz * subDt * subDt;
+              // Collide cloth particles cleanly with any nearby rigid body!
+              for (const rb of runtime.actorList) {
+                if (!rb.isRigid || rb === act) continue;
+                const lx = rb.mesh.position.x - m.position.x;
+                const ly = rb.mesh.position.y - m.position.y;
+                const lz = rb.mesh.position.z - m.position.z;
+                const dx = cp.x - lx, dy = cp.y - ly, dz = cp.z - lz;
+                const dist = Math.hypot(dx, dy, dz);
+                const minD = (rb.radius || 0.7) + 0.25;
+                if (dist > 0.001 && dist < minD) {
+                  const push = (minD - dist) / dist;
+                  cp.x += dx * push; cp.y += dy * push; cp.z += dz * push;
+                }
+              }
+            }
+            for (let it = 0; it < 3; it++) {
+              for (let li = 0; li < v.links.length; li++) {
+                const [i1, i2, rest] = v.links[li];
+                const p1 = v.curP[i1], p2 = v.curP[i2];
+                const dx = p2.x - p1.x, dy = p2.y - p1.y, dz = p2.z - p1.z;
+                const dist = Math.hypot(dx, dy, dz) || 0.0001;
+                const diff = (dist - rest) / dist;
+                if (!v.pinned[i1] && !v.pinned[i2]) {
+                  p1.x += dx * diff * 0.5; p1.y += dy * diff * 0.5; p1.z += dz * diff * 0.5;
+                  p2.x -= dx * diff * 0.5; p2.y -= dy * diff * 0.5; p2.z -= dz * diff * 0.5;
+                } else if (!v.pinned[i1]) {
+                  p1.x += dx * diff; p1.y += dy * diff; p1.z += dz * diff;
+                } else if (!v.pinned[i2]) {
+                  p2.x -= dx * diff; p2.y -= dy * diff; p2.z -= dz * diff;
+                }
+              }
+            }
+            const posAttr = m.geometry.attributes.position;
+            for (let vi = 0; vi < v.curP.length; vi++) {
+              posAttr.setXYZ(vi, v.curP[vi].x, v.curP[vi].y, v.curP[vi].z);
+            }
+            posAttr.needsUpdate = true;
+            m.geometry.computeVertexNormals();
+          }
+
           if (act.dynamic) {
-            act.vel.y += grav * dt;
-            m.position.addScaledVector(act.vel, dt);
-            m.rotation.x += act.angVel.x * dt;
-            m.rotation.y += act.angVel.y * dt;
-            m.rotation.z += act.angVel.z * dt;
+            const subSteps = act.isRigid ? 4 : 1;
+            const sdt = dt / subSteps;
+            for (let ss = 0; ss < subSteps; ss++) {
+              act.vel.y += grav * sdt;
+              // Magnus Spin Force (F_M = k * (omega x v)) + Quadratic Air Drag for curveballs & tumbling debris!
+              if (act.magnus > 0) {
+                const mx = act.angVel.y * act.vel.z - act.angVel.z * act.vel.y;
+                const my = act.angVel.z * act.vel.x - act.angVel.x * act.vel.z;
+                const mz = act.angVel.x * act.vel.y - act.angVel.y * act.vel.x;
+                act.vel.x += mx * act.magnus * sdt;
+                act.vel.y += my * act.magnus * sdt;
+                act.vel.z += mz * act.magnus * sdt;
+              }
+              if (act.drag > 0) {
+                const spd = act.vel.length();
+                const df = Math.max(0, 1.0 - act.drag * spd * sdt);
+                act.vel.multiplyScalar(df);
+              }
+              m.position.addScaledVector(act.vel, sdt);
+              m.rotation.x += act.angVel.x * sdt;
+              m.rotation.y += act.angVel.y * sdt;
+              m.rotation.z += act.angVel.z * sdt;
+              // Rigid-Body Floor Bounce + Friction + Rolling Torque!
+              if (act.isRigid && m.position.y <= act.halfH) {
+                m.position.y = act.halfH;
+                if (act.vel.y < -0.6) {
+                  act.vel.y = -act.vel.y * act.restitution;
+                  act.angVel.z -= act.vel.x * 0.45;
+                  act.angVel.x += act.vel.z * 0.45;
+                } else {
+                  act.vel.y = 0;
+                }
+                const fr = Math.pow(act.friction, sdt * 16);
+                act.vel.x *= fr; act.vel.z *= fr;
+                act.angVel.multiplyScalar(Math.pow(0.88, sdt * 12));
+              }
+              // Rigid-vs-Rigid 3D Impulse Collisions (Momentum + Off-Center Torque!)
+              if (act.isRigid) {
+                for (const other of runtime.actorList) {
+                  if (other === act || !other.isRigid) continue;
+                  const dx = m.position.x - other.mesh.position.x;
+                  const dy = m.position.y - other.mesh.position.y;
+                  const dz = m.position.z - other.mesh.position.z;
+                  const dist = Math.hypot(dx, dy, dz) || 0.0001;
+                  const minD = (act.radius || 0.75) + (other.radius || 0.75);
+                  if (dist < minD) {
+                    const nx = dx / dist, ny = dy / dist, nz = dz / dist;
+                    const pen = minD - dist;
+                    const invA = 1.0 / act.mass, invB = 1.0 / other.mass;
+                    const invSum = invA + invB;
+                    m.position.x += nx * pen * (invA / invSum);
+                    m.position.y += ny * pen * (invA / invSum);
+                    m.position.z += nz * pen * (invA / invSum);
+                    other.mesh.position.x -= nx * pen * (invB / invSum);
+                    other.mesh.position.y -= ny * pen * (invB / invSum);
+                    other.mesh.position.z -= nz * pen * (invB / invSum);
+                    const rvx = act.vel.x - other.vel.x, rvy = act.vel.y - other.vel.y, rvz = act.vel.z - other.vel.z;
+                    const velN = rvx * nx + rvy * ny + rvz * nz;
+                    if (velN < 0) {
+                      const e = Math.min(act.restitution, other.restitution);
+                      const j = -(1.0 + e) * velN / invSum;
+                      act.vel.x += j * nx * invA; act.vel.y += j * ny * invA; act.vel.z += j * nz * invA;
+                      other.vel.x -= j * nx * invB; other.vel.y -= j * ny * invB; other.vel.z -= j * nz * invB;
+                      // Impart natural 3D tumbling spin on collision!
+                      other.angVel.x += (rvz * 0.35 - rvy * 0.25) * invB;
+                      other.angVel.z += (-rvx * 0.35 + rvy * 0.25) * invB;
+                      act.angVel.x -= (rvz * 0.20) * invA;
+                    }
+                  }
+                }
+              }
+            }
             // Smooth banking for custom mesh starfighter when steering
             if (act.name === 'hero' && p.mesh) {
               m.rotation.z += ((-act.vel.x * 0.04) - m.rotation.z) * Math.min(1, dt * 8);
@@ -9569,6 +10518,9 @@ when striker hits target {
             camera.position.lerp(new THREE.Vector3(fPos.x + off[0], fPos.y + off[1], fPos.z + off[2]), Math.min(1, dt * 6));
             targetPos.set(fPos.x, fPos.y + lookY * 0.4, fPos.z);
           }
+        } else if (runtime.camCutPos) {
+          camera.position.lerp(runtime.camCutPos, Math.min(1, dt * 4.5));
+          if (runtime.camCutLook) targetPos.copy(runtime.camCutLook);
         } else {
           const r = (cam.orbit && cam.orbit.val) || 15;
           const h = (cam.height && cam.height.val) || 5;
@@ -9772,6 +10724,223 @@ when striker hits target {
         compileAndRun();
       });
 
+      
+      // =========================================================================
+      // ALVIN v5.8 DETERMINISTIC PROMPT-TO-ALV COMPILER (Zero AI at Runtime)
+      // =========================================================================
+      function compilePromptToAlvin(rawPrompt) {
+        const p = (rawPrompt || '').trim();
+        const low = p.toLowerCase();
+        const has = (...words) => words.some(w => low.includes(w));
+
+        const is2D = has('2d', 'cartoon', 'sitcom', 'anime', 'couch', 'sponge', 'frog', 'stick', 'puppet');
+        const isStorm = has('storm', 'rain', 'downpour', 'monsoon', 'thunder', 'hurricane', 'flood', 'windy');
+        const isDesert = has('desert', 'sand', 'canyon', 'mountain', 'orange', 'sunset', 'dusk');
+        const isNight = has('night', 'space', 'neon', 'cyber', 'dark', 'moon', 'midnight');
+        const isOcean = has('ocean', 'sea', 'lake', 'water', 'river', 'ship', 'boat');
+
+        // Pick primary color from prompt if mentioned
+        const colorMap = {
+          red: '#ef4444', orange: '#f97316', yellow: '#facc15', gold: '#eab308',
+          green: '#22c55e', blue: '#3b82f6', cyan: '#06b6d4', purple: '#a855f7',
+          pink: '#ec4899', white: '#f8fafc', silver: '#cbd5e1', black: '#1e293b'
+        };
+        let accent = '#f97316';
+        for (const [cname, hex] of Object.entries(colorMap)) {
+          if (low.includes(cname)) { accent = hex; break; }
+        }
+
+        let sky = '#1e3a8a -> #38bdf8';
+        let ground = '#334155';
+        if (isStorm) { sky = '#0f172a -> #334155'; ground = '#1e293b'; }
+        else if (isNight) { sky = '#020617 -> #1e1b4b'; ground = '#0f172a'; }
+        else if (isDesert) { sky = '#7c2d12 -> #fb923c'; ground = '#b45309'; }
+        else if (isOcean) { sky = '#0c4a6e -> #38bdf8'; ground = '#0369a1'; }
+
+        const safeTitle = p.replace(/[\r\n`"']/g, '').slice(0, 68) || 'Custom Scene';
+
+        // 1. 2D TV CARTOON MODE GENERATOR
+        if (is2D) {
+          const isCar2D = has('car', 'truck', 'race', 'drive', 'highway');
+          const bgSky = isStorm ? '#334155 -> #64748b' : (isNight ? '#0f172a -> #312e81' : (isDesert ? '#fed7aa -> #fb923c' : '#bae6fd -> #7dd3fc'));
+          const bgGnd = isCar2D ? '#334155 -> #1e293b' : (isDesert ? '#d97706 -> #b45309' : '#22c55e -> #15803d');
+          return `// Generated by Alvin v5.8 Prompt Builder: "${safeTitle}"
+stage {
+  mode: "2d"
+  sky: ${bgSky}
+  ground: ${bgGnd}
+  step_fps: 12
+  vignette: 0.14
+}
+
+camera { zoom: 1.0 }
+
+// Background Props
+actor sun_or_moon { shape: circle(44); pos: (-290, -165); color: ${isNight ? '#e2e8f0' : '#fde047'}; stroke: #1c1917; stroke_w: 3.5; layer: bg }
+actor cloud_1 { shape: rounded_rect(120, 40, 20); pos: (-120, -155); color: #f8fafc; stroke: #1c1917; stroke_w: 3; layer: bg }
+actor cloud_2 { shape: rounded_rect(100, 34, 17); pos: (180, -140); color: #f8fafc; stroke: #1c1917; stroke_w: 3; layer: bg }
+
+// Hero 2D Cartoon Character (Stepped 12fps + Cel-Shading + Eyes & Mouth!)
+actor hero_body { shape: rounded_rect(92, 108, 18); pos: (-150, 48); color: ${accent}; stroke: #1c1917; stroke_w: 4.5; cel_shadow: true; layer: mid }
+actor hero_eye_l { shape: cartoon_eye(14, 17); pos: (-168, 28); lids: 0.12; brows: 0.15; layer: fg }
+actor hero_eye_r { shape: cartoon_eye(14, 17); pos: (-132, 28); lids: 0.12; brows: 0.15; layer: fg }
+actor hero_mouth { shape: mouth(38, 14); pos: (-150, 62); layer: fg }
+
+// Co-Star / Prop
+actor buddy_body { shape: rounded_rect(84, 96, 22); pos: (155, 54); color: #38bdf8; stroke: #1c1917; stroke_w: 4.5; cel_shadow: true; layer: mid }
+actor buddy_eye_l { shape: cartoon_eye(13, 15); pos: (139, 36); lids: 0.35; layer: fg }
+actor buddy_eye_r { shape: cartoon_eye(13, 15); pos: (171, 36); lids: 0.35; layer: fg }
+actor buddy_mouth { shape: mouth(30, 10); pos: (155, 68); layer: fg }
+
+timeline {
+  at 0.0s..6.0s {
+    animate cloud_1.x: -160 -> 220
+    animate cloud_2.x: 200 -> -210
+    animate hero_body.x: -170 -> 40
+    animate hero_eye_l.x: -188 -> 22
+    animate hero_eye_r.x: -152 -> 58
+    animate hero_mouth.x: -170 -> 40
+  }
+  at 1.8s { sfx "boing" }
+  at 3.6s { sfx "rimshot" }
+}
+`;
+        }
+
+        // 2. 3D RIGID-BODY COLLAPSE / TOWER / SKYSCRAPER / CRASH
+        if (has('collapse', 'skyscraper', 'tower', 'building', 'crash', 'smash', 'destroy', 'demolish', 'explosion')) {
+          const windVal = isStorm ? 14.0 : 5.5;
+          return `// Generated by Alvin v5.8 Prompt Builder: "${safeTitle}"
+stage {
+  sky: ${sky}
+  ground: ${ground}
+  gravity: -22
+  grade: "cinema"
+}
+
+camera { pos: (0, 8.5, 19.5); look: (0, 4.0, 0) }
+light { dir: (1.2, 2.2, 1.5); color: #fff7ed; intensity: 1.45 }
+
+// 3D Rigid-Body Skyscraper Floors (4x Sub-Stepped Collisions & Torque!)
+actor f1_l { shape: box(2.0, 1.6, 2.0); pos: (-1.1, 0.82, 0); color: ${accent}; physics: rigid; mass: 2.2; restitution: 0.25; friction: 0.7 }
+actor f1_r { shape: box(2.0, 1.6, 2.0); pos: ( 1.1, 0.82, 0); color: ${accent}; physics: rigid; mass: 2.2; restitution: 0.25; friction: 0.7 }
+actor f2_l { shape: box(2.0, 1.6, 2.0); pos: (-1.1, 2.46, 0); color: #64748b; physics: rigid; mass: 2.0; restitution: 0.25; friction: 0.7 }
+actor f2_r { shape: box(2.0, 1.6, 2.0); pos: ( 1.1, 2.46, 0); color: #64748b; physics: rigid; mass: 2.0; restitution: 0.25; friction: 0.7 }
+actor f3_l { shape: box(2.0, 1.6, 2.0); pos: (-1.1, 4.10, 0); color: ${accent}; physics: rigid; mass: 1.8; restitution: 0.25; friction: 0.7 }
+actor f3_r { shape: box(2.0, 1.6, 2.0); pos: ( 1.1, 4.10, 0); color: ${accent}; physics: rigid; mass: 1.8; restitution: 0.25; friction: 0.7 }
+actor f4_c { shape: box(2.8, 1.6, 2.0); pos: ( 0.0, 5.74, 0); color: #94a3b8; physics: rigid; mass: 1.6; restitution: 0.28; friction: 0.65 }
+actor f5_c { shape: box(2.2, 1.6, 1.8); pos: ( 0.0, 7.38, 0); color: ${accent}; physics: rigid; mass: 1.4; restitution: 0.30; friction: 0.6 }
+
+// High-Energy Wrecking Impact Sphere
+actor impact_ball { shape: sphere(1.25); pos: (-10.5, 3.8, 0.2); color: #e2e8f0; metal: 0.85; physics: rigid; mass: 6.0; vel: (19.5, 2.2, 0); restitution: 0.45 }
+
+// Wind-Driven 3D Verlet Cloth Banner
+actor pole { shape: cylinder(0.12, 6.0); pos: (6.5, 3.0, -2.0); color: #cbd5e1; metal: 0.7 }
+actor storm_flag { shape: verlet_cloth(3.8, 2.2); pos: (8.4, 4.8, -2.0); color: #ef4444; wind: ${windVal} }
+`;
+        }
+
+        // 3. 3D CAR / TRUCK / HIGHWAY / CITY DRIVE
+        if (has('car', 'truck', 'highway', 'road', 'drive', 'city', 'street', 'race')) {
+          return `// Generated by Alvin v5.8 Prompt Builder: "${safeTitle}"
+stage {
+  sky: ${sky}
+  ground: ${ground}
+  gravity: -20
+  grade: "cinema"
+}
+
+camera { pos: (0, 5.2, 15.5); look: (0, 1.6, -4.0) }
+light { dir: (1, 2.2, 1.4); color: #fff7ed; intensity: 1.4 }
+
+// Wet Highway & Center Line
+actor highway { shape: box(10.0, 0.2, 80.0); pos: (0, 0.05, -20); color: #1e293b }
+actor lane_line { shape: box(0.22, 0.24, 80.0); pos: (0, 0.06, -20); color: #facc15 }
+
+// Skyline Flanking the Road
+actor bldg_l1 { shape: box(5.0, 14.0, 5.0); pos: (-9.0, 7.0, -10); color: #334155 }
+actor bldg_r1 { shape: box(5.5, 20.0, 5.5); pos: ( 9.5, 10.0, -16); color: ${accent} }
+actor bldg_l2 { shape: box(5.0, 16.0, 5.0); pos: (-9.5, 8.0, -26); color: #475569 }
+actor bldg_r2 { shape: box(5.0, 12.0, 5.0); pos: ( 9.0, 6.0, -30); color: #334155 }
+
+// Hero Vehicle
+actor car_body { shape: box(2.0, 0.85, 4.2); pos: (1.8, 0.65, 6.0); color: ${accent}; metal: 0.6 }
+actor car_cab { shape: box(1.7, 0.65, 2.1); pos: (1.8, 1.32, 5.8); color: #0f172a; metal: 0.8 }
+actor banner_pole { shape: cylinder(0.1, 5.5); pos: (-5.5, 2.75, -4.0); color: #cbd5e1 }
+actor wind_flag { shape: verlet_cloth(3.2, 1.8); pos: (-3.9, 4.4, -4.0); color: #38bdf8; wind: ${isStorm ? 15.0 : 8.0} }
+
+timeline {
+  at 0.0s..8.0s {
+    animate car_body.z: 8.0 -> -34.0
+    animate car_cab.z: 7.8 -> -34.2
+    animate camera.z: 16.0 -> -22.0
+  }
+}
+`;
+        }
+
+        // 4. 3D BASEBALL / BALL / CURVEBALL / MAGNUS PHYSICS / CLOTH / GENERAL 3D SCENE
+        return `// Generated by Alvin v5.8 Prompt Builder: "${safeTitle}"
+stage {
+  sky: ${sky}
+  ground: ${ground}
+  gravity: -18
+  grade: "cinema"
+}
+
+camera { pos: (0, 5.8, 16.0); look: (0, 2.2, 0) }
+light { dir: (1.2, 2.4, 1.5); color: #fff7ed; intensity: 1.45 }
+
+// Live 3D Verlet Cloth Banner
+actor mast { shape: cylinder(0.12, 6.0); pos: (-5.5, 3.0, -2.0); color: #cbd5e1; metal: 0.7 }
+actor cloth_banner { shape: verlet_cloth(4.2, 2.4); pos: (-3.4, 4.6, -2.0); color: ${accent}; wind: ${isStorm ? 14.5 : 9.5} }
+
+// Rigid-Body Target Stack
+actor box_1 { shape: box(1.5, 1.5, 1.5); pos: (-0.9, 0.76, -1.2); color: #38bdf8; physics: rigid; mass: 1.4; restitution: 0.45 }
+actor box_2 { shape: box(1.5, 1.5, 1.5); pos: ( 0.9, 0.76, -1.2); color: #38bdf8; physics: rigid; mass: 1.4; restitution: 0.45 }
+actor box_3 { shape: box(1.5, 1.5, 1.5); pos: ( 0.0, 2.28, -1.2); color: ${accent}; physics: rigid; mass: 1.2; restitution: 0.5 }
+
+// Spinning Magnus-Force 3D Projectile
+actor spin_ball { shape: sphere(0.65); pos: (5.8, 3.4, 6.2); color: #f8fafc; physics: rigid; mass: 2.8; vel: (-7.8, 3.4, -10.5); spin: (0, 28, 0); magnus: 0.14; drag: 0.02; restitution: 0.72 }
+`;
+      }
+
+      function wireAlvinPromptBar(isMobile) {
+        const inp = document.getElementById('alvinPromptInput');
+        const btnBuild = document.getElementById('btnBuildPrompt');
+        const btnCopy = document.getElementById('btnCopyAiPrompt');
+        if (!inp || !btnBuild) return;
+
+        function runPrompt() {
+          const text = inp.value.trim() || '3D skyscraper collapsing in a storm';
+          const generated = compilePromptToAlvin(text);
+          editorEl.value = generated;
+          syncLineNumbers();
+          compileAndRun();
+          if (isMobile && typeof switchMobileTab === 'function') switchMobileTab('Stage');
+          logConsole('Prompt -> .alv built: "' + text + '" (Zero AI, 100% deterministic)', 'ok');
+        }
+
+        btnBuild.addEventListener('click', runPrompt);
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); runPrompt(); } });
+
+        if (btnCopy) {
+          btnCopy.addEventListener('click', () => {
+            const idea = inp.value.trim() || 'A 3D desert city storm with a skyscraper and moving cars';
+            const spec = `Write a complete, valid Alvin v5.8 (.alv) script for this scene:\n"${idea}"\n\nAlvin v5.8 quick syntax:\n- stage { mode: "2d"|"3d"; sky: #hex -> #hex; ground: #hex; gravity: -20; step_fps: 12 }\n- camera { pos: (x,y,z); look: (x,y,z) } or camera { zoom: 1.0 }\n- actor name { shape: box(w,h,d)|sphere(r)|cylinder(r,h)|verlet_cloth(w,h)|rounded_rect(w,h,r)|cartoon_eye(rx,ry)|mouth(w,h); pos: (x,y,z); color: #hex; physics: rigid; mass: 2; vel: (vx,vy,vz); spin: (sx,sy,sz); magnus: 0.12; wind: 10 }\n- timeline { at 0s..5s { animate name.x: 0 -> 10 } at 2s { sfx "boing" } }\nOutput ONLY the raw .alv code so I can paste it straight into Alvin v5.8 Studio.`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(spec).then(() => {
+                const orig = btnCopy.textContent;
+                btnCopy.textContent = 'Copied!';
+                setTimeout(() => { btnCopy.textContent = orig; }, 1400);
+              }).catch(() => {});
+            }
+          });
+        }
+      }
+
+      wireAlvinPromptBar(false);
+
       document.getElementById('btnRun').addEventListener('click', compileAndRun);
       document.getElementById('btnResetStage').addEventListener('click', compileAndRun);
       document.getElementById('btnClearConsole').addEventListener('click', () => { document.getElementById('consoleOutput').innerHTML = ''; });
@@ -9923,7 +11092,7 @@ when striker hits target {
             loadedFromHash = true;
           }
         } catch (_) {}
-        if (!loadedFromHash) editorEl.value = ALVIN_EXAMPLES.v57_hoops_1v1_3d;
+        if (!loadedFromHash) editorEl.value = ALVIN_EXAMPLES.v58_sitcom_couch_2d;
         syncLineNumbers();
         compileAndRun();
         requestAnimationFrame(animate);
