@@ -116,6 +116,8 @@
           class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">
           <i data-lucide="volume-2" id="iconAudio" class="w-4 h-4 text-emerald-400"></i>
         </button>
+        <button id="btnQuickGuide" type="button" title="Quick-Start Guide"
+          class="px-2 py-2 rounded-xl text-xs font-bold bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 transition">?</button>
         <a id="btnFeedback" href="https://docs.google.com/forms/d/e/1FAIpQLSfFoJwuEbCG0kevQIBTLMLgLdSVMC6TPNlwY4D02AbI2skYHw/viewform" target="_blank" rel="noopener noreferrer" title="Share Feedback"
           class="flex items-center gap-1 px-2 py-2 rounded-xl text-[11px] font-semibold bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 transition">
           <i data-lucide="message-square" class="w-4 h-4 text-amber-300"></i>
@@ -127,7 +129,7 @@
 
 <!-- ALVIN v5.8 DETERMINISTIC PROMPT-TO-ALV BAR (Zero AI at Runtime) -->
 <div id="alvinPromptBar" class="shrink-0 border-b border-white/10 bg-[#0f1524]/95 px-3 py-1.5 flex items-center gap-1.5 z-20">
-  <input id="alvinPromptInput" type="text" placeholder="Prompt a scene (e.g. 3D tower crash, 2D cartoon)..."
+  <input id="alvinPromptInput" type="text" placeholder="Type a scene idea (no AI): 3D tower crash, 2D cartoon..."
     class="flex-1 min-w-0 bg-[#131926] border border-white/15 focus:border-amber-400/70 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-400 outline-none" />
   <button id="btnBuildPrompt" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-500 active:bg-amber-400 text-slate-950 font-bold text-xs shrink-0">Build</button>
   <button id="btnCopyAiPrompt" type="button" title="Copy for AI" class="px-2 py-1.5 rounded-lg bg-white/10 border border-white/10 text-slate-200 text-[11px] shrink-0">AI Copy</button>
@@ -11122,5 +11124,153 @@ actor spin_ball { shape: sphere(0.65); pos: (5.8, 3.4, 6.2); color: #f8fafc; phy
       });
     })();
   </script>
+
+<!-- ALVIN v5.8 QUICK-START TUTORIAL MODAL (Beginner-Friendly Onboarding) -->
+<div id="alvinQuickStartModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm">
+  <div class="w-full max-w-lg rounded-2xl bg-[#0d1424] border border-cyan-400/35 shadow-2xl shadow-cyan-950/60 overflow-hidden text-slate-100">
+    <div class="px-5 py-4 border-b border-white/10 bg-gradient-to-r from-emerald-500/15 via-cyan-500/15 to-indigo-500/15 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 via-cyan-500 to-indigo-600 flex items-center justify-center shadow-md shadow-cyan-500/25 shrink-0">
+          <span class="font-mono-code font-bold text-slate-950 text-sm">Av</span>
+        </div>
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-white leading-tight">Welcome to Alvin v5.8</h2>
+          <p class="text-[11px] text-cyan-200/90">Free 2D &amp; 3D Animation Engine &bull; iPhone, Android &amp; Desktop &bull; Zero AI</p>
+        </div>
+      </div>
+      <button id="btnCloseQuickStartX" type="button" aria-label="Close guide"
+        class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 flex items-center justify-center text-sm font-bold cursor-pointer">&times;</button>
+    </div>
+
+    <div class="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
+      <div class="space-y-2.5">
+        <div class="flex items-start gap-3 p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+          <span class="w-6 h-6 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+          <div class="text-xs leading-relaxed">
+            <strong class="text-white">Pick a Demo</strong> from the top dropdown (or tap one below) to watch live 3D physics, storms, or 2D cartoons run right in your browser.
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+          <span class="w-6 h-6 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <div class="text-xs leading-relaxed">
+            <strong class="text-white">Type a Scene Idea</strong> in the amber bar (like <em>"3D skyscraper collapsing in a storm"</em>) and tap <strong class="text-amber-300">Build &amp; Run</strong> — it generates editable <code class="text-cyan-300">.alv</code> code using pure rules (no AI).
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+          <span class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <div class="text-xs leading-relaxed">
+            <strong class="text-white">Edit &amp; Replay:</strong> Tweak any number in the code editor and tap <strong class="text-emerald-300">Run</strong> to see changes live. Tap <strong class="text-cyan-300">? Guide</strong> anytime to reopen this help card.
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Instant 1-Tap Demos to Try First</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button type="button" data-qs-demo="v58_physics_lab_3d"
+            class="qs-demo-btn text-left p-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/30 transition cursor-pointer">
+            <div class="text-xs font-bold text-cyan-200">3D Physics Lab</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Rigid bodies &amp; cloth</div>
+          </button>
+          <button type="button" data-qs-demo="v58_sitcom_couch_2d"
+            class="qs-demo-btn text-left p-2.5 rounded-xl bg-pink-500/10 hover:bg-pink-500/20 border border-pink-400/30 transition cursor-pointer">
+            <div class="text-xs font-bold text-pink-200">2D TV Cartoon</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">12fps cel-shaded mode</div>
+          </button>
+          <button type="button" data-qs-prompt="3D skyscraper collapsing in a storm"
+            class="qs-demo-btn text-left p-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/30 transition cursor-pointer">
+            <div class="text-xs font-bold text-amber-200">3D Storm Collapse</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Rule-based scene build</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+        <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer select-none">
+          <input id="chkDontShowQuickStart" type="checkbox" checked class="rounded border-white/20 bg-slate-900 accent-cyan-400" />
+          <span>Don't show automatically next time</span>
+        </label>
+        <button id="btnStartQuickStart" type="button"
+          class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-xs shadow-md shadow-cyan-500/20 transition cursor-pointer">
+          Start Exploring &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function initAlvinQuickStart() {
+  var LS_KEY = 'alvin_v58_qs_seen';
+  var modal = document.getElementById('alvinQuickStartModal');
+  var btnOpen = document.getElementById('btnQuickGuide');
+  var btnCloseX = document.getElementById('btnCloseQuickStartX');
+  var btnStart = document.getElementById('btnStartQuickStart');
+  var chkDontShow = document.getElementById('chkDontShowQuickStart');
+  var btnMoreTools = document.getElementById('btnMoreTools');
+  var moreToolsGroup = document.getElementById('moreToolsGroup');
+
+  function openModal() {
+    if (modal) modal.classList.remove('hidden');
+  }
+  function closeModal() {
+    if (modal) modal.classList.add('hidden');
+    try {
+      if (chkDontShow && chkDontShow.checked) localStorage.setItem(LS_KEY, '1');
+      else localStorage.removeItem(LS_KEY);
+    } catch (_) {}
+  }
+
+  if (btnOpen) btnOpen.addEventListener('click', openModal);
+  if (btnCloseX) btnCloseX.addEventListener('click', closeModal);
+  if (btnStart) btnStart.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+  }
+
+  if (btnMoreTools && moreToolsGroup) {
+    btnMoreTools.addEventListener('click', function () {
+      var isHidden = moreToolsGroup.classList.toggle('hidden');
+      moreToolsGroup.classList.toggle('flex', !isHidden);
+      btnMoreTools.setAttribute('aria-expanded', String(!isHidden));
+      btnMoreTools.textContent = isHidden ? 'More \u25be' : 'Less \u25b4';
+    });
+  }
+
+  var demoBtns = document.querySelectorAll('.qs-demo-btn');
+  for (var i = 0; i < demoBtns.length; i++) {
+    demoBtns[i].addEventListener('click', function () {
+      var demoId = this.getAttribute('data-qs-demo');
+      var promptText = this.getAttribute('data-qs-prompt');
+      closeModal();
+      if (demoId) {
+        var sel = document.getElementById('exampleSelect');
+        if (sel) {
+          sel.value = demoId;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      } else if (promptText) {
+        var inp = document.getElementById('alvinPromptInput');
+        var buildBtn = document.getElementById('btnBuildPrompt');
+        if (inp) inp.value = promptText;
+        if (buildBtn) buildBtn.click();
+      }
+    });
+  }
+
+  // Show on first visit automatically
+  var seen = false;
+  try { seen = localStorage.getItem(LS_KEY) === '1'; } catch (_) {}
+  if (!seen && modal) {
+    openModal();
+  }
+})();
+</script>
+
+
+<!-- Zero-Signup Free Visitor Counter (LibreCounter: https://librecounter.org/eeeeedg2.github.io/show) -->
+<img src="https://librecounter.org/hidden.svg" referrerpolicy="unsafe-url" alt="" width="1" height="1" style="position:fixed;bottom:0;right:0;opacity:0;pointer-events:none;" />
 </body>
 </html>
